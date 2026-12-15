@@ -181,6 +181,7 @@
 
     <!-- Multi-step calm check-in -->
     <div id="onboard" class="card">
+      <div id="connBanner"></div>
       <div class="prog"><i class="on"></i><i></i><i></i><i></i></div>
 
       <!-- Step 0: About you -->
@@ -387,12 +388,26 @@ var sel={arousal:'',concern:'',stage:'',motivator:'',basics:{}};
 var API_URL = "https://script.google.com/macros/s/AKfycbwNTLUH7uZBfDntaVLn7EYsIat1vqGEZ2pGb_nGxBwLUIF4rAA7ApkgpWC33L2xtR71/exec";
 /* e.g. https://script.google.com/macros/s/AKfyc.../exec */
 function api(body){
-  if(!API_URL || API_URL.indexOf('PASTE_YOUR')===0){ return Promise.reject(new Error('API_URL not set in Index.html')); }
-  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
-    .then(function(r){return r.json();});
+  if(!API_URL || API_URL.indexOf('PASTE_YOUR')===0){
+    return Promise.reject(new Error('API_URL is not set — paste your Apps Script /exec URL into Index.html.'));
+  }
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),redirect:'follow'})
+    .then(function(r){ return r.text().then(function(txt){
+        try{ return JSON.parse(txt); }
+        catch(e){
+          if(/accounts\.google\.com|signin|login/i.test(txt))
+            throw new Error('Got a Google sign-in page (HTTP '+r.status+'). Set the deployment access to "Anyone".');
+          throw new Error('Backend did not return JSON (HTTP '+r.status+'). Redeploy a NEW VERSION of the Apps Script web app, and check the /exec URL.');
+        }
+      });
+    }, function(netErr){ throw new Error('Network/CORS error reaching the backend. Check the /exec URL and that access is "Anyone". ('+netErr.message+')'); });
 }
+function setConn(msg){var el=document.getElementById('connBanner'); if(!el)return;
+  el.innerHTML = msg ? ('<div class="banner" style="background:rgba(217,130,130,.12);border-color:rgba(217,130,130,.4)"><div class="ic">⚠️</div><div>'+msg+'</div></div>') : '';}
 
-api({action:'getConfig'}).then(function(c){if(c&&c.calmRoomUrl!==undefined)CONFIG=c;}).catch(function(){});
+/* On load: silently verify the backend is reachable; show the exact problem if not. */
+api({action:'getConfig'}).then(function(c){ if(c&&c.calmRoomUrl!==undefined)CONFIG=c; setConn(''); })
+  .catch(function(e){ setConn((LANG==='ar'?'تعذّر الاتصال بالخادم: ':"Can't reach the backend: ")+e.message); });
 
 /* ===================== Lang + nav ===================== */
 function setLang(l){
@@ -504,7 +519,7 @@ function pushAndReply(txt){
   api({action:'coach',payload:{messages:MESSAGES,lang:LANG,sessionId:SESSION.id,student:SESSION.student,
       stage:SESSION.stage,motivator:SESSION.motivator,arousal:SESSION.arousal,concern:SESSION.concern,basicNeed:SESSION.basicNeed}})
     .then(function(r){typing(false);if(r&&r.reply){addMsg('coach',r.reply);MESSAGES.push({role:'assistant',content:r.reply});}else{throw new Error('no reply');}})
-    .catch(function(){typing(false);addMsg('coach',LANG==='ar'?'عذرًا، حدث خطأ في الاتصال. حاول مرة أخرى.':'Sorry, something went wrong connecting. Please try again.');});
+    .catch(function(err){typing(false);addMsg('coach',(LANG==='ar'?'تعذّر الاتصال: ':"Couldn't connect: ")+((err&&err.message)?err.message:'unknown error'));});
 }
 
 /* ===================== End session ===================== */
