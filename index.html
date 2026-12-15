@@ -382,7 +382,17 @@ var SESSION={id:'',student:'',program:'',year:'',lang:'en',concern:'',stage:'',m
 var MESSAGES=[]; var step=0; var anon=false;
 var sel={arousal:'',concern:'',stage:'',motivator:'',basics:{}};
 
-google.script.run.withSuccessHandler(function(c){if(c)CONFIG=c;}).getConfig();
+/* ===================== Backend API ===================== */
+/* Paste your Apps Script Web-App /exec URL between the quotes below. */
+var API_URL = "https://script.google.com/macros/s/AKfycbwNTLUH7uZBfDntaVLn7EYsIat1vqGEZ2pGb_nGxBwLUIF4rAA7ApkgpWC33L2xtR71/exec";
+/* e.g. https://script.google.com/macros/s/AKfyc.../exec */
+function api(body){
+  if(!API_URL || API_URL.indexOf('PASTE_YOUR')===0){ return Promise.reject(new Error('API_URL not set in Index.html')); }
+  return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+    .then(function(r){return r.json();});
+}
+
+api({action:'getConfig'}).then(function(c){if(c&&c.calmRoomUrl!==undefined)CONFIG=c;}).catch(function(){});
 
 /* ===================== Lang + nav ===================== */
 function setLang(l){
@@ -491,11 +501,10 @@ function typing(on){var chat=document.getElementById('chat'),ex=document.getElem
 function sendMsg(){var inp=document.getElementById('inp'),txt=inp.value.trim();if(!txt)return;inp.value='';addMsg('user',txt);pushAndReply(txt);}
 function pushAndReply(txt){
   MESSAGES.push({role:'user',content:txt}); typing(true);
-  google.script.run
-    .withSuccessHandler(function(r){typing(false);addMsg('coach',r.reply);MESSAGES.push({role:'assistant',content:r.reply});})
-    .withFailureHandler(function(){typing(false);addMsg('coach',LANG==='ar'?'عذرًا، حدث خطأ في الاتصال. حاول مرة أخرى.':'Sorry, something went wrong connecting. Please try again.');})
-    .coachReply({messages:MESSAGES,lang:LANG,sessionId:SESSION.id,student:SESSION.student,
-      stage:SESSION.stage,motivator:SESSION.motivator,arousal:SESSION.arousal,concern:SESSION.concern,basicNeed:SESSION.basicNeed});
+  api({action:'coach',payload:{messages:MESSAGES,lang:LANG,sessionId:SESSION.id,student:SESSION.student,
+      stage:SESSION.stage,motivator:SESSION.motivator,arousal:SESSION.arousal,concern:SESSION.concern,basicNeed:SESSION.basicNeed}})
+    .then(function(r){typing(false);if(r&&r.reply){addMsg('coach',r.reply);MESSAGES.push({role:'assistant',content:r.reply});}else{throw new Error('no reply');}})
+    .catch(function(){typing(false);addMsg('coach',LANG==='ar'?'عذرًا، حدث خطأ في الاتصال. حاول مرة أخرى.':'Sorry, something went wrong connecting. Please try again.');});
 }
 
 /* ===================== End session ===================== */
@@ -507,9 +516,9 @@ function endSession(){
 function saveSession(){
   SESSION.after=+document.getElementById('motAfter').value;
   var summary=MESSAGES.slice(-6).map(function(m){return (m.role==='user'?'S: ':'C: ')+m.content;}).join('\n');
-  google.script.run.saveEntry({sessionId:SESSION.id,student:SESSION.student,program:SESSION.program,year:SESSION.year,
+  api({action:'save',payload:{sessionId:SESSION.id,student:SESSION.student,program:SESSION.program,year:SESSION.year,
     lang:SESSION.lang,concern:SESSION.concern,stage:SESSION.stage,motivator:SESSION.motivator,arousal:SESSION.arousal,
-    basicNeed:SESSION.basicNeed,motivationBefore:SESSION.before,motivationAfter:SESSION.after,technique:'coach-chat',summary:summary});
+    basicNeed:SESSION.basicNeed,motivationBefore:SESSION.before,motivationAfter:SESSION.after,technique:'coach-chat',summary:summary}}).catch(function(){});
   var low=SESSION.after<=3||SESSION.basicNeed;
   var calm=(low&&CONFIG.calmRoomUrl)?(' <a href="'+CONFIG.calmRoomUrl+'" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">'+t('calmLink')+' →</a>'):'';
   openModal('<button class="x" onclick="finishReset()">✕</button><div style="text-align:center;padding:10px 4px">'+
@@ -544,11 +553,11 @@ function runAITool(kind){
   var val=document.getElementById('toolIn').value.trim(); if(!val)return;
   var btn=document.getElementById('toolRun'); btn.disabled=true; btn.textContent='…';
   var out=document.getElementById('toolOut'); out.textContent='';
-  google.script.run.withSuccessHandler(function(r){btn.disabled=false;btn.textContent=t('again');out.textContent=r.reply;
+  api({action:'tool',kind:kind,input:val,lang:LANG})
+    .then(function(r){btn.disabled=false;btn.textContent=t('again');var rep=(r&&r.reply)?r.reply:'';out.textContent=rep;
       var s=document.createElement('div');s.className='spk';s.style.marginTop='8px';s.textContent=t('speak');
-      s.onclick=function(){speak(r.reply);};out.appendChild(document.createElement('br'));out.appendChild(s);})
-    .withFailureHandler(function(){btn.disabled=false;btn.textContent=t('run');out.textContent='⚠︎ '+(LANG==='ar'?'خطأ في الاتصال.':'Connection error.');})
-    .toolReply(kind,val,LANG);
+      s.onclick=function(){speak(rep);};out.appendChild(document.createElement('br'));out.appendChild(s);})
+    .catch(function(){btn.disabled=false;btn.textContent=t('run');out.textContent='⚠︎ '+(LANG==='ar'?'خطأ في الاتصال.':'Connection error.');});
 }
 function field(label,id){return '<label>'+label+'</label><textarea id="'+id+'" rows="2"></textarea>';}
 function openWOOP(){var w=T[LANG].woop;
@@ -577,7 +586,7 @@ function stopFocus(){pauseFocus();}
 
 /* ===================== Dashboard ===================== */
 function loadDash(){var pc=document.getElementById('passcode').value.trim();document.getElementById('dashErr').textContent='';
-  google.script.run.withSuccessHandler(renderDash).withFailureHandler(function(e){document.getElementById('dashErr').textContent='⚠︎ '+e.message;}).getDashboard(pc);}
+  api({action:'dashboard',passcode:pc}).then(renderDash).catch(function(e){document.getElementById('dashErr').textContent='⚠︎ '+((e&&e.message)?e.message:'Connection error');});}
 function breakdown(title,obj){
   var entries=Object.keys(obj||{}).map(function(k){return [k,obj[k]];}).filter(function(e){return e[0]&&e[0]!=='Unspecified';}).sort(function(a,b){return b[1]-a[1];});
   if(!entries.length) return '';
