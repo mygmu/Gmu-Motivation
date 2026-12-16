@@ -53,6 +53,11 @@
   .iconbtn{width:46px;height:46px;flex:0 0 46px;border-radius:12px;border:0;background:linear-gradient(135deg,#2f7f8f,#54a79f);color:#fff;font-size:18px;cursor:pointer}
   .feedback{white-space:pre-wrap;font-size:14px;line-height:1.6;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:8px}
   .hide{display:none}
+  .seg{display:flex;gap:8px;margin:4px 0 4px}
+  .segbtn{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--mut);padding:10px;border-radius:11px;font-weight:700;cursor:pointer;font-size:13.5px;font-family:inherit}
+  .segbtn.on{background:var(--brand);color:#fff;border-color:transparent}
+  .example{background:var(--card2);border:1px dashed var(--line);border-radius:11px;padding:12px 13px;margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--mut);white-space:pre-wrap}
+  .example b{color:var(--ink)}
   .banner{display:flex;gap:10px;background:rgba(217,130,130,.1);border:1px solid rgba(217,130,130,.35);border-radius:12px;padding:11px 13px;font-size:12.5px;color:#7a3b3b;margin-bottom:12px}
   .foot{text-align:center;color:var(--mut);font-size:11.5px;margin-top:20px;line-height:1.6}
   .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
@@ -71,11 +76,22 @@
   <!-- STEP 1: choose case -->
   <div class="card" id="setupCard">
     <div class="step">Step 1 · Choose a patient</div>
-    <h2>Select a case and read the context</h2>
-    <p class="sub">You are the healthcare professional. Choose a fictional patient, then interview them to discover what is getting in the way. Hidden details are revealed only as you ask the right questions.</p>
-    <label for="caseSel">Patient case</label>
-    <select id="caseSel" onchange="onCase()"><option value="">— Select a case —</option></select>
-    <div id="profile" class="profile hide"></div>
+    <h2>Pick a sample case or write your own</h2>
+    <p class="sub">You are the healthcare professional. Use a ready-made fictional patient, or type your own patient details. Either way, hidden details are revealed only as you ask the right questions.</p>
+    <div class="seg">
+      <button id="modeSample" class="segbtn on" onclick="setMode('sample')">Sample case</button>
+      <button id="modeCustom" class="segbtn" onclick="setMode('custom')">Write my own</button>
+    </div>
+    <div id="samplePane">
+      <label for="caseSel">Patient case</label>
+      <select id="caseSel" onchange="onCase()"><option value="">— Select a case —</option></select>
+      <div id="profile" class="profile hide"></div>
+    </div>
+    <div id="customPane" class="hide">
+      <label for="customCase">Describe your patient (the details stay private to the patient agent)</label>
+      <textarea id="customCase" rows="7" placeholder="Type your patient's details here…" oninput="onCustom()"></textarea>
+      <div class="example" id="exampleBox"></div>
+    </div>
     <button class="btn block" id="startBtn" style="margin-top:14px" onclick="startConsult()" disabled>Start consultation →</button>
   </div>
 
@@ -147,7 +163,19 @@ function setConn(m){document.getElementById('connBanner').innerHTML=m?('<div cla
 
 /* ---------- State ---------- */
 var CFG={theories:[],cases:[]}, CASE=null, MESSAGES=[], theory1='', theory2='', comparing=false;
+var MODE='sample', CUSTOMTEXT='';
 var SID='S'+Date.now().toString(36);
+var EXAMPLE='<b>Example — include as much as you like:</b>\nName & age: Khalid, 48\nCondition / context: Newly diagnosed high cholesterol; drives a taxi for long hours.\nOpening line: “The doctor says change my diet, but I eat on the road all day.”\nHidden barriers (shown only when asked): irregular meals, little knowledge of healthy options, doubts that small changes help.\nValues: providing for his family, independence.\nSocial context: lives with wife and three children; eats most meals out.\nHow the patient reacts: opens up to practical, realistic options; resists being told to change everything at once.';
+document.getElementById('exampleBox').innerHTML=EXAMPLE;
+function setMode(m){MODE=m;
+  document.getElementById('modeSample').classList.toggle('on',m==='sample');
+  document.getElementById('modeCustom').classList.toggle('on',m==='custom');
+  document.getElementById('samplePane').classList.toggle('hide',m!=='sample');
+  document.getElementById('customPane').classList.toggle('hide',m!=='custom');
+  updateStart();}
+function onCustom(){updateStart();}
+function updateStart(){var ok=(MODE==='sample')?!!document.getElementById('caseSel').value:!!document.getElementById('customCase').value.trim();document.getElementById('startBtn').disabled=!ok;}
+function caseFields(){return (MODE==='custom')?{customCase:CUSTOMTEXT}:{caseId:CASE?CASE.id:''};}
 
 api({action:'getConfig'}).then(function(c){
     if(c&&c.ok&&c.theories&&c.cases){ CFG=c; fillSelectors(); setConn(''); return; }
@@ -170,27 +198,39 @@ function theoryById(id){for(var i=0;i<CFG.theories.length;i++)if(CFG.theories[i]
 function onCase(){
   var id=document.getElementById('caseSel').value; CASE=caseById(id);
   var box=document.getElementById('profile');
-  if(!CASE){box.classList.add('hide');document.getElementById('startBtn').disabled=true;return;}
+  if(!CASE){box.classList.add('hide');updateStart();return;}
   box.classList.remove('hide');
   box.innerHTML='<div class="nm">'+esc(CASE.name)+', '+CASE.age+'</div>'+
     '<div class="tagrow"><span>'+esc(CASE.condition)+'</span></div>'+
     '<div style="margin-top:8px">'+esc(CASE.context)+'</div>'+
     '<div class="op">“'+esc(CASE.opening)+'”</div>';
-  document.getElementById('startBtn').disabled=false;
+  updateStart();
 }
 
 /* ---------- Consultation ---------- */
 function startConsult(){
-  if(!CASE)return;
   MESSAGES=[]; comparing=false;
+  if(MODE==='custom'){
+    CUSTOMTEXT=document.getElementById('customCase').value.trim();
+    if(!CUSTOMTEXT)return;
+    CASE={id:'custom',name:'Patient',condition:'Custom case',opening:''};
+  } else {
+    if(!CASE)return;
+  }
   document.getElementById('setupCard').classList.add('hide');
   document.getElementById('consultCard').classList.remove('hide');
-  document.getElementById('patientName').textContent='Consultation — '+CASE.name+' ('+CASE.condition+')';
+  document.getElementById('patientName').textContent='Consultation — '+CASE.name+(CASE.condition?(' ('+CASE.condition+')'):'');
   document.getElementById('chat').innerHTML='';
-  // patient opens with their opening statement (public, from config)
-  addMsg('patient', CASE.opening);
-  MESSAGES.push({role:'assistant',content:CASE.opening});
+  openPatient();
   document.getElementById('inp').focus();
+}
+function openPatient(){
+  if(CASE.opening){ addMsg('patient',CASE.opening); MESSAGES.push({role:'assistant',content:CASE.opening}); return; }
+  // custom case with no opening yet — let the patient agent open from the typed details
+  typing(true);
+  api({action:'patient',payload:Object.assign({messages:[{role:'user',content:'[Begin the consultation by giving your opening statement as the patient, based on the details provided. One or two sentences only.]'}]},caseFields())})
+    .then(function(r){typing(false);var op=(r&&r.reply)?r.reply:'Hello, doctor.';CASE.opening=op;addMsg('patient',op);MESSAGES.push({role:'assistant',content:op});})
+    .catch(function(e){typing(false);addMsg('patient','(Connection problem: '+((e&&e.message)||'unknown')+')');});
 }
 function addMsg(role,text){
   var chat=document.getElementById('chat');var d=document.createElement('div');d.className='msg '+role;
@@ -203,7 +243,7 @@ function typing(on){var chat=document.getElementById('chat'),ex=document.getElem
 function sendTurn(){
   var inp=document.getElementById('inp'),txt=inp.value.trim();if(!txt||!CASE)return;inp.value='';
   addMsg('student',txt);MESSAGES.push({role:'user',content:txt});typing(true);
-  api({action:'patient',payload:{caseId:CASE.id,messages:MESSAGES}})
+  api({action:'patient',payload:Object.assign({messages:MESSAGES},caseFields())})
     .then(function(r){typing(false);if(r&&r.reply){addMsg('patient',r.reply);MESSAGES.push({role:'assistant',content:r.reply});}else{throw new Error((r&&r.error)||'no reply');}})
     .catch(function(e){typing(false);addMsg('patient','(Connection problem: '+((e&&e.message)||'unknown')+')');});
 }
@@ -224,7 +264,7 @@ function reviewFeedback(){
   var btn=document.getElementById('fbBtn');btn.disabled=true;btn.textContent='Evaluating…';
   document.getElementById('feedbackCard').classList.remove('hide');
   document.getElementById('feedback').textContent='';
-  api({action:'evaluate',payload:{caseId:CASE.id,theory:th,justification:just,messages:MESSAGES}})
+  api({action:'evaluate',payload:Object.assign({theory:th,justification:just,messages:MESSAGES},caseFields())})
     .then(function(r){btn.disabled=false;btn.textContent='Review feedback';
       if(r&&r.feedback){document.getElementById('feedback').textContent=r.feedback;document.getElementById('feedbackCard').scrollIntoView({behavior:'smooth'});
         if(comparing)document.getElementById('reflectCard').classList.remove('hide');}
@@ -234,7 +274,7 @@ function reviewFeedback(){
 function retry(){
   if(!CASE)return;
   MESSAGES=[];document.getElementById('chat').innerHTML='';
-  addMsg('patient',CASE.opening);MESSAGES.push({role:'assistant',content:CASE.opening});
+  openPatient();
   document.getElementById('feedbackCard').classList.add('hide');
   document.getElementById('inp').focus();
 }
@@ -243,7 +283,7 @@ function compareTheory(){
   comparing=true;
   if(!theory1)theory1=document.getElementById('theorySel').value;
   MESSAGES=[];document.getElementById('chat').innerHTML='';
-  addMsg('patient',CASE.opening);MESSAGES.push({role:'assistant',content:CASE.opening});
+  openPatient();
   document.getElementById('feedbackCard').classList.add('hide');
   document.getElementById('theorySel').value='';onTheory();
   document.getElementById('justif').value='';
