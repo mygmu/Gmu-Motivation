@@ -9,99 +9,46 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#eef3f4; --bg2:#f7fafa; --card:#ffffff; --card2:#f1f6f6;
+    --bg:#eef3f4; --bg2:#f7fafa; --card:#fff; --card2:#f1f6f6;
     --ink:#273a44; --mut:#5c7482; --line:#e3ebee;
-    --brand:#2f8f86; --brand2:#4aa699; --amber:#e3a06f; --amber2:#f0c08a;
-    --good:#2f9e7a; --bad:#d98282; --radius:18px;
-    --grad:linear-gradient(135deg,#2f8f86,#3f9a84 55%,#7bc0a6);
+    --brand:#2f8f86; --brand2:#4aa699; --amber:#e3a06f; --good:#2f9e7a; --bad:#d98282;
+    --radius:18px; --grad:linear-gradient(135deg,#2f8f86,#3f9a84 55%,#7bc0a6);
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    font-family:"Nunito","Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;
-    background:radial-gradient(1100px 650px at 85% -12%,#e2f0ec 0,transparent 55%),
-               radial-gradient(900px 600px at -12% 112%,#e6eef6 0,transparent 55%),
-               var(--bg);
-    color:var(--ink); min-height:100vh;
-  }
+  *{box-sizing:border-box} html,body{margin:0;padding:0}
+  body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;
+    background:radial-gradient(1100px 650px at 85% -12%,#e2f0ec 0,transparent 55%),radial-gradient(900px 600px at -12% 112%,#e6eef6 0,transparent 55%),var(--bg);
+    color:var(--ink);min-height:100vh}
   body[dir="rtl"]{font-family:"Noto Sans Arabic","Nunito","Segoe UI",system-ui,sans-serif}
   .wrap{max-width:720px;margin:0 auto;padding:0 16px 120px}
-
-  header{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);
-    background:rgba(247,250,250,.86);border-bottom:1px solid var(--line);
-    padding:12px 16px;display:flex;align-items:center;gap:12px}
-  header .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}
-  .logo{width:38px;height:38px;border-radius:12px;background:var(--grad);
-    display:grid;place-items:center;font-size:20px;box-shadow:0 6px 16px rgba(47,143,134,.38)}
+  header{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(247,250,250,.86);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px}
+  header .brand{display:flex;align-items:center;gap:11px;font-weight:800}
+  .logo{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-size:20px;box-shadow:0 6px 16px rgba(47,143,134,.38)}
   header .tag{font-size:11px;color:var(--mut);font-weight:600;margin-top:1px}
   header .spacer{flex:1}
   .langtog{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
   .langtog button{background:transparent;color:var(--mut);border:0;padding:7px 13px;font-weight:700;cursor:pointer;font-size:13px}
   .langtog button.on{background:var(--brand);color:#fff}
-
   .tabs{display:flex;gap:8px;margin:16px 0 18px}
-  .tabs button{flex:1;background:var(--card);color:var(--mut);border:1px solid var(--line);
-    padding:11px 8px;border-radius:14px;font-weight:700;cursor:pointer;font-size:13.5px;transition:.15s}
+  .tabs button{flex:1;background:var(--card);color:var(--mut);border:1px solid var(--line);padding:11px 8px;border-radius:14px;font-weight:700;cursor:pointer;font-size:13.5px}
   .tabs button.on{color:#fff;background:var(--brand);border-color:transparent;box-shadow:0 6px 16px rgba(47,143,134,.3)}
-
   .view{display:none;animation:fade .25s ease}.view.on{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:18px;margin-bottom:14px;box-shadow:0 10px 28px rgba(45,70,80,.08)}
-  .card h2{margin:0 0 4px;font-size:18px}
-  .card p.sub{margin:0 0 14px;color:var(--mut);font-size:13.5px;line-height:1.5}
-
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:0 10px 28px rgba(45,70,80,.08)}
+  .card h2{margin:0 0 4px;font-size:18px}.card p.sub{margin:0 0 14px;color:var(--mut);font-size:13.5px;line-height:1.5}
   label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:0 0 6px}
-  input[type=text],select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;
-    color:var(--ink);padding:12px 13px;font-size:15px;font-family:inherit;outline:none}
-  input:focus,select:focus,textarea:focus{border-color:var(--brand)}
-  textarea{resize:vertical;min-height:70px}
+  input[type=text],select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 13px;font-size:15px;font-family:inherit;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--brand)} textarea{resize:vertical;min-height:62px}
   .row{display:flex;gap:10px}.row>*{flex:1}
-
-  /* Stepper */
-  .prog{display:flex;gap:6px;margin-bottom:16px}
-  .prog i{flex:1;height:6px;border-radius:999px;background:var(--card2);transition:.2s}
-  .prog i.on{background:var(--grad)}
-  .step{display:none;animation:fade .2s ease}.step.on{display:block}
-  .navrow{display:flex;gap:10px;margin-top:18px}
-  .navrow .btn{flex:1}
-
-  /* Option list (big touch targets) */
-  .opts{display:flex;flex-direction:column;gap:9px;margin-top:4px}
-  .opt{display:flex;align-items:center;gap:12px;background:var(--card2);border:1.5px solid var(--line);
-    border-radius:14px;padding:13px 15px;cursor:pointer;transition:.15s;font-size:14.5px}
-  .opt:hover{border-color:var(--brand2)}
-  .opt.on{border-color:var(--brand);background:rgba(47,143,134,.08)}
-  .opt .emo{font-size:20px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-  .chip{background:var(--card2);border:1px solid var(--line);color:var(--ink);padding:9px 13px;border-radius:999px;font-size:13px;cursor:pointer;transition:.15s}
-  .chip:hover{border-color:var(--brand2)}.chip.on{background:var(--brand);border-color:transparent;color:#fff}
-  .check{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);
-    border-radius:12px;padding:11px 13px;margin-top:8px;cursor:pointer;font-size:13.5px;color:var(--ink)}
-  .check input{width:18px;height:18px;accent-color:var(--brand)}
-
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
-    background:var(--grad);color:#fff;border:0;border-radius:13px;padding:14px;
-    font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(47,143,134,.32)}
-  .btn:active{transform:translateY(1px)}
-  .btn.ghost{background:var(--card2);box-shadow:none;border:1px solid var(--line);color:var(--ink)}
-  .btn.sm{width:auto;padding:10px 15px;font-size:13.5px}
-  .btn[disabled]{opacity:.5;cursor:not-allowed}
-
-  .meter{display:flex;align-items:center;gap:14px;margin-top:8px}
-  .meter input[type=range]{flex:1;accent-color:var(--amber)}
-  .meter .val{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;background:var(--card2);border:2px solid var(--amber)}
-
-  /* Banner (arousal / basic need) */
-  .banner{display:flex;gap:11px;align-items:flex-start;background:rgba(227,160,111,.12);
-    border:1px solid rgba(227,160,111,.35);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.5}
-  .banner .ic{font-size:20px}
-  .banner a{color:var(--brand);font-weight:700;text-decoration:none}
-
-  /* Chat */
-  #chat{display:flex;flex-direction:column;gap:11px;padding:4px 2px 2px;min-height:40px}
-  .msg{max-width:86%;padding:12px 14px;border-radius:16px;font-size:14.5px;line-height:1.55;white-space:pre-wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--grad);color:#fff;border:0;border-radius:13px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(47,143,134,.32)}
+  .btn:active{transform:translateY(1px)} .btn.ghost{background:var(--card2);box-shadow:none;border:1px solid var(--line);color:var(--ink)} .btn.sm{width:auto;padding:10px 15px;font-size:13.5px} .btn[disabled]{opacity:.5;cursor:not-allowed}
+  /* journey progress */
+  .journey{display:flex;gap:6px;margin-bottom:6px}
+  .journey i{flex:1;height:6px;border-radius:999px;background:var(--card2);transition:.2s}
+  .journey i.on{background:var(--grad)}
+  .phaseTitle{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.3px;margin:6px 0 10px}
+  /* chat */
+  #chat{display:flex;flex-direction:column;gap:11px;min-height:40px}
+  .msg{max-width:88%;padding:12px 14px;border-radius:16px;font-size:14.5px;line-height:1.55;white-space:pre-wrap}
   .msg.coach{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:5px}
   .msg.user{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:5px}
   body[dir=rtl] .msg.coach{border-bottom-left-radius:16px;border-bottom-right-radius:5px}
@@ -113,545 +60,349 @@
   @keyframes bb{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
   .composer{display:flex;gap:9px;align-items:flex-end;margin-top:12px}
   .composer textarea{min-height:48px;max-height:120px}
-  .iconbtn{width:48px;height:48px;flex:0 0 48px;border-radius:13px;border:1px solid var(--line);
-    background:var(--card2);color:var(--ink);font-size:19px;cursor:pointer;display:grid;place-items:center}
-  .iconbtn.send{background:var(--grad);border:0;color:#fff}
-  .iconbtn.rec{background:var(--bad);border:0;color:#fff;animation:pulse 1.2s infinite}
+  .iconbtn{width:48px;height:48px;flex:0 0 48px;border-radius:13px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:19px;cursor:pointer;display:grid;place-items:center}
+  .iconbtn.send{background:var(--grad);border:0;color:#fff} .iconbtn.rec{background:var(--bad);border:0;color:#fff;animation:pulse 1.2s infinite}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,130,130,.5)}50%{box-shadow:0 0 0 9px rgba(217,130,130,0)}}
-
-  /* Toolkit */
-  .toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:520px){.toolgrid{grid-template-columns:1fr}}
-  .tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:.15s}
-  .tool:hover{border-color:var(--brand);transform:translateY(-2px)}
-  .tool .ic{font-size:26px}.tool h3{margin:8px 0 3px;font-size:15px}
-  .tool small{color:var(--mut);font-size:12px;line-height:1.4;display:block}
-  .tool .sci{margin-top:8px;display:inline-block;font-size:10.5px;color:#277a72;background:rgba(47,143,134,.10);padding:3px 8px;border-radius:999px;font-weight:700}
-  .tool .stg{margin-top:6px;display:inline-block;font-size:10px;color:var(--mut)}
-
-  .out{background:var(--bg2);border:1px dashed var(--line);border-radius:13px;padding:14px;margin-top:12px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;min-height:20px}
-  .out:empty{display:none}
-  .timer{text-align:center}
-  .clock{font-size:52px;font-weight:800;letter-spacing:2px;margin:6px 0;font-variant-numeric:tabular-nums}
-  .seg{display:flex;gap:8px}
-  .seg button{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--mut);padding:11px;border-radius:12px;font-weight:700;cursor:pointer}
-  .seg button.on{background:var(--brand);color:#fff;border-color:transparent}
-
-  .modal-back{position:fixed;inset:0;background:rgba(39,58,68,.45);display:none;z-index:50;align-items:flex-end;justify-content:center}
-  .modal-back.on{display:flex}
-  .modal{background:var(--bg2);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;padding:20px 18px 30px;animation:up .25s ease}
-  @keyframes up{from{transform:translateY(40px)}to{transform:none}}
-  .modal .x{float:right;background:var(--card2);border:1px solid var(--line);color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px}
-  body[dir=rtl] .modal .x{float:left}
-
-  /* Dashboard */
-  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-  .stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
-  .stat .n{font-size:26px;font-weight:800}.stat .l{font-size:11.5px;color:var(--mut);margin-top:2px}
-  .stat.up .n{color:var(--good)}.stat.flag .n{color:var(--bad)}
-  .bar{height:9px;background:var(--card2);border-radius:999px;overflow:hidden;margin-top:5px}
-  .bar>i{display:block;height:100%;background:var(--grad)}
-  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
-  th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
-  th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
-  .pill{font-size:10.5px;padding:2px 8px;border-radius:999px;font-weight:700}
-  .pill.r{background:rgba(217,130,130,.16);color:var(--bad)}
-  .foot{text-align:center;color:var(--mut);font-size:11.5px;margin-top:22px;line-height:1.6}
+  .panel{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .meter{display:flex;align-items:center;gap:14px;margin-top:8px}
+  .meter input[type=range]{flex:1;accent-color:var(--amber)}
+  .meter .val{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800;background:var(--card2);border:2px solid var(--amber)}
+  .continueWrap{margin-top:14px;display:none}.continueWrap.on{display:block}
+  .banner{display:flex;gap:11px;align-items:flex-start;background:rgba(227,160,111,.12);border:1px solid rgba(227,160,111,.35);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:13px;line-height:1.5}
+  .banner a{color:var(--brand);font-weight:700;text-decoration:none}
+  .recap{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;font-size:14px;line-height:1.6}
+  .recap b{color:var(--brand)}
   .note{font-size:12px;color:var(--mut);background:rgba(227,160,111,.12);border:1px solid rgba(227,160,111,.32);border-radius:12px;padding:11px 13px;margin-top:12px;line-height:1.5}
+  .connErr{font-size:12.5px;color:var(--bad);margin-top:10px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+  .stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}.stat .n{font-size:26px;font-weight:800}.stat .l{font-size:11.5px;color:var(--mut);margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+  th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-size:11px;text-transform:uppercase}
+  .pill{font-size:10.5px;padding:2px 8px;border-radius:999px;font-weight:700;background:rgba(217,130,130,.16);color:var(--bad)}
+  .foot{text-align:center;color:var(--mut);font-size:11.5px;margin-top:22px;line-height:1.6}
 </style>
 </head>
 <body dir="ltr">
-
 <header>
-  <div class="brand"><div class="logo">🌱</div>
-    <div><div data-i="brand">Momentum</div><div class="tag" data-i="tagline">AI Motivation Coach</div></div></div>
+  <div class="brand"><div class="logo">🌱</div><div><div data-i="brand">Momentum</div><div class="tag" data-i="tagline">AI Motivation Coach</div></div></div>
   <div class="spacer"></div>
   <div class="langtog"><button id="enBtn" class="on" onclick="setLang('en')">EN</button><button id="arBtn" onclick="setLang('ar')">ع</button></div>
 </header>
-
 <div class="wrap">
   <div class="tabs">
     <button id="tabCoach" class="on" onclick="go('coach')" data-i="tabCoach">Coach</button>
-    <button id="tabTools" onclick="go('tools')" data-i="tabTools">Toolkit</button>
     <button id="tabDash" onclick="go('dash')" data-i="tabDash">Coordinator</button>
   </div>
 
-  <!-- ============ COACH ============ -->
+  <!-- COACH -->
   <section id="coach" class="view on">
-
-    <!-- Multi-step calm check-in -->
-    <div id="onboard" class="card">
+    <!-- Welcome -->
+    <div id="welcome" class="card">
       <div id="connBanner"></div>
-      <div class="prog"><i class="on"></i><i></i><i></i><i></i></div>
-
-      <!-- Step 0: About you -->
-      <div class="step on" data-step="0">
-        <h2 data-i="s0Title">Let's get you moving 🌱</h2>
-        <p class="sub" data-i="s0Sub">A calm, friendly coach built on proven motivation science. A few quick taps — you can stay anonymous.</p>
-        <label data-i="obName">Your name (optional)</label>
-        <div class="row" style="margin-bottom:12px">
-          <input type="text" id="student" placeholder="Name or nickname">
-          <button class="btn ghost sm" style="flex:0 0 auto" id="anonBtn" onclick="toggleAnon()" data-i="obAnon">Anonymous</button>
-        </div>
-        <div class="row">
-          <div><label data-i="obProg">Program</label><input type="text" id="program" placeholder="e.g. MBBS"></div>
-          <div style="flex:0 0 42%"><label data-i="obYear">Year</label>
-            <select id="year"><option value="">—</option><option>Foundation</option><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Year 5</option><option>Year 6</option><option>Intern</option></select></div>
-        </div>
+      <h2 data-i="wTitle">This is your space 🌱</h2>
+      <p class="sub" data-i="wSub">A few quiet minutes with a coach who listens. There are no wrong answers, and you can stay anonymous. Let's take it one small step at a time.</p>
+      <label data-i="wName">Your name (optional)</label>
+      <div class="row" style="margin-bottom:12px">
+        <input type="text" id="student" placeholder="Name or nickname">
+        <button class="btn ghost sm" style="flex:0 0 auto" id="anonBtn" onclick="toggleAnon()" data-i="wAnon">Anonymous</button>
       </div>
-
-      <!-- Step 1: Check-in (arousal + basic need + motivation) -->
-      <div class="step" data-step="1">
-        <h2 data-i="s1Title">How are you right now?</h2>
-        <p class="sub" data-i="s1Sub">There's no wrong answer — this just helps me meet you where you are.</p>
-        <div class="opts" id="arousalOpts"></div>
-        <label style="margin-top:16px" data-i="s1Basic">Is anything basic getting in the way? (optional)</label>
-        <div id="basicOpts"></div>
-        <label style="margin-top:16px" data-i="s1Meter">How motivated do you feel? (0–10)</label>
-        <div class="meter"><input type="range" id="motBefore" min="0" max="10" value="4" oninput="document.getElementById('motBeforeVal').textContent=this.value"><div class="val" id="motBeforeVal">4</div></div>
+      <div class="row">
+        <div><label data-i="wProg">Program</label><input type="text" id="program" placeholder="e.g. MBBS"></div>
+        <div style="flex:0 0 42%"><label data-i="wYear">Year</label>
+          <select id="year"><option value="">—</option><option>Foundation</option><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Year 5</option><option>Year 6</option><option>Intern</option></select></div>
       </div>
-
-      <!-- Step 2: Focus (concern + readiness) -->
-      <div class="step" data-step="2">
-        <h2 data-i="s2Title">What's on your mind?</h2>
-        <p class="sub" data-i="s2Sub">Pick what fits best — or skip and just tell me in the chat.</p>
-        <label data-i="s2Concern">What's going on?</label>
-        <div class="chips" id="concernChips"></div>
-        <label style="margin-top:16px" data-i="s2Ready">Right now, getting to it feels like…</label>
-        <div class="opts" id="stageOpts"></div>
-      </div>
-
-      <!-- Step 3: Motivator -->
-      <div class="step" data-step="3">
-        <h2 data-i="s3Title">What gives you the biggest lift?</h2>
-        <p class="sub" data-i="s3Sub">Optional — it helps me frame things the way that works for you.</p>
-        <div class="opts" id="motOpts"></div>
-      </div>
-
-      <div class="navrow">
-        <button class="btn ghost" id="backBtn" onclick="prevStep()" style="display:none" data-i="back">Back</button>
-        <button class="btn" id="nextBtn" onclick="nextStep()" data-i="next">Next →</button>
-      </div>
-      <div class="note" data-i="obNote">Momentum is a motivation coach, not a therapist. If things feel heavy, it will gently point you to the Student Wellbeing Center and the Calm Room app.</div>
+      <button class="btn" style="margin-top:16px" onclick="beginSession()" data-i="wBegin">Begin →</button>
+      <div class="note" data-i="wNote">Momentum is a motivation coach, not a therapist. If things feel heavy, it will gently point you to the Student Wellbeing Center and the Calm Room app.</div>
     </div>
 
-    <!-- Chat -->
+    <!-- Session -->
     <div id="session" class="card" style="display:none">
-      <div id="bannerSlot"></div>
+      <div class="journey" id="journey"></div>
+      <div class="phaseTitle" id="phaseTitle"></div>
+      <div id="sessionBanner"></div>
       <div id="chat"></div>
-      <div class="composer">
+      <div class="composer" id="composer">
         <button class="iconbtn" id="micBtn" title="Speak" onclick="toggleMic()">🎙️</button>
-        <textarea id="inp" rows="1" placeholder="Type how you feel…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
-        <button class="iconbtn send" onclick="sendMsg()">➤</button>
+        <textarea id="inp" rows="1" placeholder="Type here…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendTurn()}"></textarea>
+        <button class="iconbtn send" onclick="sendTurn()">➤</button>
       </div>
-      <button class="btn ghost sm" style="width:100%;margin-top:12px" onclick="endSession()" data-i="endBtn">Finish & check my motivation</button>
+      <div class="panel" id="phasePanel" style="display:none"></div>
+      <div class="continueWrap" id="continueWrap"><button class="btn" id="continueBtn" onclick="goNext()" data-i="continue">Continue →</button></div>
     </div>
   </section>
 
-  <!-- ============ TOOLKIT ============ -->
-  <section id="tools" class="view">
-    <div class="card" style="padding:16px 18px">
-      <h2 data-i="tkTitle">Motivation toolkit</h2>
-      <p class="sub" data-i="tkSub">Eight quick tools, each tagged with its science and the readiness stage it suits best.</p>
-    </div>
-    <div class="toolgrid" id="toolGrid"></div>
-  </section>
-
-  <!-- ============ DASHBOARD ============ -->
+  <!-- DASHBOARD -->
   <section id="dash" class="view">
     <div id="dashGate" class="card">
       <h2 data-i="dsTitle">Coordinator dashboard</h2>
-      <p class="sub" data-i="dsSub">For the Student Wellbeing team. Enter the passcode to view anonymised trends by readiness stage, motivator and arousal.</p>
-      <label data-i="dsPass">Passcode</label>
-      <input type="text" id="passcode" placeholder="••••••">
+      <p class="sub" data-i="dsSub">For the Student Wellbeing team. Enter the passcode to view anonymised coaching trends.</p>
+      <label data-i="dsPass">Passcode</label><input type="text" id="passcode" placeholder="••••••">
       <button class="btn" style="margin-top:14px" onclick="loadDash()" data-i="dsOpen">Open dashboard</button>
-      <div id="dashErr" style="color:var(--bad);font-size:13px;margin-top:10px"></div>
+      <div id="dashErr" class="connErr"></div>
     </div>
     <div id="dashData" style="display:none"></div>
   </section>
 
-  <div class="foot">
-    <div data-i="footSci">Grounded in: Self-Determination Theory · Transtheoretical Model · Motivational Interviewing · Maslow · McClelland · Arousal theory</div>
-    <div style="margin-top:6px">Momentum · GMU prototype</div>
-  </div>
+  <div class="foot"><div data-i="footSci">A guided coaching session — Motivational Interviewing · GROW · Self-Determination Theory</div><div style="margin-top:6px">Momentum · GMU prototype</div></div>
 </div>
-
-<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalBody"></div></div>
 
 <script>
 /* ===================== i18n ===================== */
 var LANG='en';
 var T={
  en:{
-  brand:'Momentum', tagline:'AI Motivation Coach',
-  tabCoach:'Coach', tabTools:'Toolkit', tabDash:'Coordinator',
-  s0Title:"Let's get you moving 🌱",
-  s0Sub:'A calm, friendly coach built on proven motivation science. A few quick taps — you can stay anonymous.',
-  obName:'Your name (optional)', obAnon:'Anonymous', obProg:'Program', obYear:'Year',
-  s1Title:'How are you right now?', s1Sub:"There's no wrong answer — this just helps me meet you where you are.",
-  s1Basic:'Is anything basic getting in the way? (optional)', s1Meter:'How motivated do you feel? (0–10)',
-  s2Title:"What's on your mind?", s2Sub:'Pick what fits best — or skip and just tell me in the chat.',
-  s2Concern:"What's going on?", s2Ready:'Right now, getting to it feels like…',
-  s3Title:'What gives you the biggest lift?', s3Sub:'Optional — it helps me frame things the way that works for you.',
-  back:'Back', next:'Next →', start:'Start coaching →', skip:'Skip',
-  obNote:'Momentum is a motivation coach, not a therapist. If things feel heavy, it will gently point you to the Student Wellbeing Center and the Calm Room app.',
-  endBtn:'Finish & check my motivation',
-  tkTitle:'Motivation toolkit', tkSub:'Eight quick tools, each tagged with its science and the readiness stage it suits best.',
-  dsTitle:'Coordinator dashboard', dsSub:'For the Student Wellbeing team. Enter the passcode to view anonymised trends by readiness stage, motivator and arousal.',
-  dsPass:'Passcode', dsOpen:'Open dashboard',
-  footSci:'Grounded in: Self-Determination Theory · Transtheoretical Model · Motivational Interviewing · Maslow · McClelland · Arousal theory',
-  inpPlace:'Type how you feel…', speak:'🔊 Listen', thinking:'Momentum is thinking', run:'Get my tip', again:'Try again', close:'Close', stageLbl:'Best for',
-  afterQ:'Nice work. How motivated do you feel now? (0–10)', saveBtn:'Save & finish',
-  savedHi:"You're moving again 🌱", savedBody:'Come back whenever you need a push. Small steps, every day.',
-  savedLow:"It's okay to still feel low.", savedLowBody:'That takes honesty. Please consider reaching out to the Student Wellbeing Center, or open the Calm Room app for gentle support — you do not have to do this alone.',
-  calmBanner:'Feeling overwhelmed? A few calm minutes first can help.', calmLink:'Open Calm Room', basicBanner:'Take care of the basics first — rest, food, and feeling safe come before any study goal.',
-  arousal:[{v:'high',emo:'😮‍💨',t:'Overwhelmed / stressed'},{v:'low',emo:'😐',t:'Flat / bored'},{v:'optimal',emo:'🙂',t:'Okay-ish, just stuck'}],
-  basics:[{k:'rest',t:"I haven't slept or eaten well"},{k:'safe',t:"I don't feel safe or settled"}],
-  concerns:['Overwhelmed — too much to do','Scared of failing','Feels pointless / boring',"I don't believe I can do it",'Exhausted / burned out','I keep procrastinating','No clear goal'],
-  seeds:{'Overwhelmed — too much to do':"I feel completely overwhelmed. There's too much to do and I don't know where to start.",'Scared of failing':"I'm scared of failing, so I keep avoiding my work.",'Feels pointless / boring':"My studies feel pointless and boring right now.","I don't believe I can do it":"I don't believe I'm capable of doing this.",'Exhausted / burned out':"I'm exhausted and burned out.",'I keep procrastinating':"I keep procrastinating instead of studying.",'No clear goal':"I have no clear goal and feel like I'm drifting."},
-  stages:[{v:'precontemplation',t:"I don't really see the point right now"},{v:'contemplation',t:'I know I should, but I keep putting it off'},{v:'preparation',t:'I\'m ready to start, I just need a plan'},{v:'action',t:"I've started but I'm struggling to keep going"},{v:'maintenance',t:'I\'m doing okay, I just want to stay consistent'}],
-  motivators:[{v:'achievement',emo:'🎯',t:'Achieving and mastering things'},{v:'affiliation',emo:'🤝',t:'People and doing it together'},{v:'power',emo:'🧭',t:'Having an impact / leading'}],
-  tools:[
-   {k:'tiny',ic:'🎯',h:'Tiny Start',s:'Break a dreaded task into a 2-minute first step.',sci:'Self-Efficacy',stg:'Preparation · Action',ai:true,ask:'Which task are you avoiding?'},
-   {k:'decide',ic:'⚖️',h:'Decisional Balance',s:'Weigh changing vs staying the same.',sci:'Motivational Interviewing',stg:'Contemplation',ai:true,ask:'What change are you unsure about?'},
-   {k:'confidence',ic:'💪',h:'Confidence Boost',s:'Recall a past win and shrink the task.',sci:'Self-Efficacy',stg:'Contemplation · Action',ai:true,ask:'What do you doubt you can do?'},
-   {k:'reframe',ic:'🔁',h:'Reframe It',s:'Turn a defeating thought into a growth one.',sci:'Growth Mindset',stg:'Any stage',ai:true,ask:'What is the negative thought?'},
-   {k:'why',ic:'💡',h:'Why It Matters',s:'Reconnect a boring task to what you value.',sci:'Expectancy-Value · SDT',stg:'Pre-contemplation · Contemplation',ai:true,ask:'Which task feels pointless?'},
-   {k:'woop',ic:'🌱',h:'WOOP Planner',s:'Wish · Outcome · Obstacle · Plan.',sci:'Mental Contrasting',stg:'Preparation',ai:false},
-   {k:'ifthen',ic:'⚡',h:'If-Then Plan',s:'Build an "if X, then I will Y" cue.',sci:'Implementation Intentions',stg:'Preparation',ai:false},
-   {k:'focus',ic:'⏱️',h:'Focus Sprint',s:'A 25-minute focus timer to beat the start.',sci:'Behavioral Activation',stg:'Action',ai:false}
-  ],
-  woop:{w:'Wish — what do you want to achieve?',o:'Outcome — how will it feel when you do?',ob:'Obstacle — what inside you gets in the way?',p:'Plan — if that obstacle shows up, I will…',make:'Build my plan',res:'Your WOOP plan'},
-  ifthen:{sit:'Situation / trigger (If…)',act:'Action (…then I will)',ex1:'e.g. it is 7 pm',ex2:'e.g. open my notes and read one page',make:'Create my cue',res:'Your if-then plan'},
-  focus:{start:'Start 25 min',pause:'Pause',reset:'Reset',done:'Sprint done! Take a 5-min break 🎉',go:'One task, 25 minutes, phone away. Go.',title:'Focus Sprint'},
-  total:'Sessions',before:'Avg. before',after:'Avg. after',change:'Avg. lift',flags:'Check-in flags',
-  byConcern:'By concern',byStage:'By readiness stage',byMot:'By motivator',byArousal:'By arousal',recent:'Recent sessions',
-  thStudent:'Student',thConcern:'Concern',thStage:'Stage',thB:'Before',thA:'After',empty:'No sessions logged yet.'
+  brand:'Momentum', tagline:'AI Motivation Coach', tabCoach:'Coach', tabDash:'Coordinator',
+  wTitle:'This is your space 🌱', wSub:"A few quiet minutes with a coach who listens. There are no wrong answers, and you can stay anonymous. Let's take it one small step at a time.",
+  wName:'Your name (optional)', wAnon:'Anonymous', wProg:'Program', wYear:'Year', wBegin:'Begin →',
+  wNote:'Momentum is a motivation coach, not a therapist. If things feel heavy, it will gently point you to the Student Wellbeing Center and the Calm Room app.',
+  continue:'Continue →', finish:'Finish & save', inpPlace:'Type here…', speak:'🔊 Listen', thinking:'Momentum is thinking',
+  dsTitle:'Coordinator dashboard', dsSub:'For the Student Wellbeing team. Enter the passcode to view anonymised coaching trends.', dsPass:'Passcode', dsOpen:'Open dashboard',
+  footSci:'A guided coaching session — Motivational Interviewing · GROW · Self-Determination Theory',
+  phases:{followup:'Welcome back',listen:'Your story',scales:'Where you are',meaning:'Why it matters',goal:'Your goal',plan:'Your plan',commit:'Your commitment',summary:'Wrap-up'},
+  impQ:'How important is sorting this out to you?', confQ:'How confident are you that you could?', whyNot:'What makes it that high, and not lower?',
+  goalCap:'In one line, what would you like to be different by next week?', stepCap:'Your first small step (something you could do today)', ifThen:'If… (a moment or trigger)', ifThen2:'…then I will (your action)',
+  commitLead:"You've done real thinking here. Now make it yours:", commitCap:'I commit to…', likeQ:'How likely are you to do this?',
+  recapTitle:'Your plan', rFocus:'Focus', rGoal:'Goal', rStep:'First step', rCommit:'Commitment',
+  doneHi:"That's a real plan 🌱", doneBody:'Come back any time to tell me how it went — small steps, every day.', close:'Close',
+  calmBanner:'If things feel heavy right now, you don\'t have to carry it alone.', calmLink:'Open Calm Room',
+  total:'Sessions', avgImp:'Avg. importance', avgConf:'Avg. confidence', avgLike:'Avg. likelihood', flags:'Check-in flags', recent:'Recent sessions',
+  thStudent:'Student', thFocus:'Focus', thCommit:'Commitment', thLike:'Likely', empty:'No sessions logged yet.'
  },
  ar:{
-  brand:'Momentum', tagline:'مدرب التحفيز بالذكاء الاصطناعي',
-  tabCoach:'المدرب', tabTools:'الأدوات', tabDash:'المنسّق',
-  s0Title:'لنعد الحركة معًا 🌱',
-  s0Sub:'مدرب هادئ وودود مبني على علم التحفيز المُثبَت. بضع نقرات سريعة — ويمكنك البقاء مجهول الهوية.',
-  obName:'اسمك (اختياري)', obAnon:'مجهول', obProg:'البرنامج', obYear:'السنة',
-  s1Title:'كيف حالك الآن؟', s1Sub:'لا توجد إجابة خاطئة — هذا يساعدني أن ألتقي بك حيث أنت.',
-  s1Basic:'هل هناك أمر أساسي يعيقك؟ (اختياري)', s1Meter:'ما مدى تحفيزك الآن؟ (0–10)',
-  s2Title:'ما الذي يشغل بالك؟', s2Sub:'اختر الأنسب — أو تخطَّ وأخبرني في المحادثة.',
-  s2Concern:'ما الذي يحدث؟', s2Ready:'الآن، الوصول إليه يبدو…',
-  s3Title:'ما الذي يمنحك أكبر دفعة؟', s3Sub:'اختياري — يساعدني على صياغة الأمور بما يناسبك.',
-  back:'رجوع', next:'التالي ←', start:'ابدأ الجلسة ←', skip:'تخطٍّ',
-  obNote:'Momentum مدرب تحفيز وليس معالجًا نفسيًا. إذا شعرت بثِقَل، فسيوجّهك بلطف إلى مركز رعاية الطلبة وتطبيق Calm Room.',
-  endBtn:'أنهِ وتحقّق من تحفيزي',
-  tkTitle:'أدوات التحفيز', tkSub:'ثماني أدوات سريعة، كل واحدة موسومة بعلمها وبمرحلة الاستعداد الأنسب لها.',
-  dsTitle:'لوحة المنسّق', dsSub:'لفريق رعاية الطلبة. أدخل رمز المرور لعرض الاتجاهات دون أسماء، حسب مرحلة الاستعداد والدافع ومستوى الإثارة.',
-  dsPass:'رمز المرور', dsOpen:'فتح اللوحة',
-  footSci:'مبني على: نظرية تقرير المصير · النموذج عبر النظري · المقابلة التحفيزية · ماسلو · ماكليلاند · نظرية الإثارة',
-  inpPlace:'اكتب شعورك…', speak:'🔊 استماع', thinking:'Momentum يفكّر', run:'أعطني النصيحة', again:'حاول مجددًا', close:'إغلاق', stageLbl:'الأنسب لـ',
-  afterQ:'عمل جميل. ما مدى تحفيزك الآن؟ (0–10)', saveBtn:'احفظ وأنهِ',
-  savedHi:'عادت إليك الحركة 🌱', savedBody:'عُد وقتما تحتاج دفعة. خطوات صغيرة، كل يوم.',
-  savedLow:'لا بأس أن تشعر بالإحباط بعد.', savedLowBody:'هذا يتطلب صدقًا. من فضلك فكّر في التواصل مع مركز رعاية الطلبة، أو افتح تطبيق Calm Room لدعم لطيف — لست وحدك.',
-  calmBanner:'تشعر بأنك مُثقَل؟ بضع دقائق من الهدوء أولًا قد تساعد.', calmLink:'افتح Calm Room', basicBanner:'اعتنِ بالأساسيات أولًا — الراحة والطعام والشعور بالأمان تسبق أي هدف دراسي.',
-  arousal:[{v:'high',emo:'😮‍💨',t:'مُثقَل / متوتر'},{v:'low',emo:'😐',t:'خامل / ممل'},{v:'optimal',emo:'🙂',t:'بخير نوعًا ما، لكن عالق'}],
-  basics:[{k:'rest',t:'لم أنم أو آكل جيدًا'},{k:'safe',t:'لا أشعر بالأمان أو الاستقرار'}],
-  concerns:['مُثقَل — مهام كثيرة','خائف من الفشل','يبدو بلا معنى / ممل','لا أصدّق أنني قادر','مُنهَك / احتراق نفسي','أماطل باستمرار','لا هدف واضح'],
-  seeds:{'مُثقَل — مهام كثيرة':'أشعر بأنني مُثقَل تمامًا. هناك الكثير ولا أعرف من أين أبدأ.','خائف من الفشل':'أخاف من الفشل فأتجنّب عملي.','يبدو بلا معنى / ممل':'دراستي تبدو بلا معنى ومملّة الآن.','لا أصدّق أنني قادر':'لا أصدّق أنني قادر على هذا.','مُنهَك / احتراق نفسي':'أشعر بإنهاك واحتراق نفسي.','أماطل باستمرار':'أماطل باستمرار بدل الدراسة.','لا هدف واضح':'ليس لديّ هدف واضح وأشعر بالتخبّط.'},
-  stages:[{v:'precontemplation',t:'لا أرى الفائدة حقًا الآن'},{v:'contemplation',t:'أعرف أنني يجب، لكنني أؤجّل'},{v:'preparation',t:'مستعد للبدء، أحتاج فقط خطة'},{v:'action',t:'بدأت لكنني أكافح للاستمرار'},{v:'maintenance',t:'أنا بخير، أريد فقط الاستمرار'}],
-  motivators:[{v:'achievement',emo:'🎯',t:'الإنجاز وإتقان الأمور'},{v:'affiliation',emo:'🤝',t:'الناس والعمل معًا'},{v:'power',emo:'🧭',t:'التأثير / القيادة'}],
-  tools:[
-   {k:'tiny',ic:'🎯',h:'بداية صغيرة',s:'قسّم مهمة مُرهِقة إلى خطوة من دقيقتين.',sci:'الكفاءة الذاتية',stg:'التحضير · الفعل',ai:true,ask:'ما المهمة التي تتجنّبها؟'},
-   {k:'decide',ic:'⚖️',h:'ميزان القرار',s:'وازن بين التغيير والبقاء كما أنت.',sci:'المقابلة التحفيزية',stg:'التأمل',ai:true,ask:'ما التغيير الذي تتردّد فيه؟'},
-   {k:'confidence',ic:'💪',h:'تعزيز الثقة',s:'تذكّر نجاحًا سابقًا وصغّر المهمة.',sci:'الكفاءة الذاتية',stg:'التأمل · الفعل',ai:true,ask:'ما الذي تشكّ في قدرتك عليه؟'},
-   {k:'reframe',ic:'🔁',h:'أعد الصياغة',s:'حوّل فكرة محبطة إلى فكرة بنّاءة.',sci:'عقلية النمو',stg:'أي مرحلة',ai:true,ask:'ما الفكرة السلبية؟'},
-   {k:'why',ic:'💡',h:'لماذا يهمّ',s:'اربط مهمة مملّة بما تقدّره.',sci:'التوقع-القيمة · SDT',stg:'ما قبل التأمل · التأمل',ai:true,ask:'ما المهمة التي تبدو بلا معنى؟'},
-   {k:'woop',ic:'🌱',h:'مخطط WOOP',s:'أمنية · نتيجة · عائق · خطة.',sci:'التباين الذهني',stg:'التحضير',ai:false},
-   {k:'ifthen',ic:'⚡',h:'خطة إذا-فـ',s:'ابنِ محفّزًا «إذا X فسأفعل Y».',sci:'نوايا التنفيذ',stg:'التحضير',ai:false},
-   {k:'focus',ic:'⏱️',h:'جولة تركيز',s:'مؤقّت تركيز 25 دقيقة لتتجاوز البداية.',sci:'التنشيط السلوكي',stg:'الفعل',ai:false}
-  ],
-  woop:{w:'الأمنية — ماذا تريد أن تحقّق؟',o:'النتيجة — كيف سيكون شعورك؟',ob:'العائق — ما الذي بداخلك يعترض؟',p:'الخطة — إذا ظهر العائق، فسوف…',make:'ابنِ خطتي',res:'خطة WOOP'},
-  ifthen:{sit:'الموقف / المحفّز (إذا…)',act:'الفعل (…فسوف)',ex1:'مثال: الساعة السابعة مساءً',ex2:'مثال: أفتح ملاحظاتي وأقرأ صفحة',make:'أنشئ محفّزي',res:'خطة إذا-فـ'},
-  focus:{start:'ابدأ 25 دقيقة',pause:'إيقاف',reset:'إعادة',done:'انتهت الجولة! خذ استراحة 5 دقائق 🎉',go:'مهمة واحدة، 25 دقيقة، أبعِد الهاتف. انطلق.',title:'جولة تركيز'},
-  total:'الجلسات',before:'المتوسط قبل',after:'المتوسط بعد',change:'متوسط التحسّن',flags:'إشارات المتابعة',
-  byConcern:'حسب المخاوف',byStage:'حسب مرحلة الاستعداد',byMot:'حسب الدافع',byArousal:'حسب الإثارة',recent:'الجلسات الأخيرة',
-  thStudent:'الطالب',thConcern:'المخاوف',thStage:'المرحلة',thB:'قبل',thA:'بعد',empty:'لا جلسات مسجّلة بعد.'
+  brand:'Momentum', tagline:'مدرب التحفيز بالذكاء الاصطناعي', tabCoach:'المدرب', tabDash:'المنسّق',
+  wTitle:'هذه مساحتك 🌱', wSub:'بضع دقائق هادئة مع مدرب يُنصت. لا توجد إجابات خاطئة، ويمكنك البقاء مجهولًا. لنأخذها خطوة صغيرة في كل مرة.',
+  wName:'اسمك (اختياري)', wAnon:'مجهول', wProg:'البرنامج', wYear:'السنة', wBegin:'ابدأ ←',
+  wNote:'Momentum مدرب تحفيز وليس معالجًا نفسيًا. إذا شعرت بثِقَل، فسيوجّهك بلطف إلى مركز رعاية الطلبة وتطبيق Calm Room.',
+  continue:'متابعة ←', finish:'إنهاء وحفظ', inpPlace:'اكتب هنا…', speak:'🔊 استماع', thinking:'Momentum يفكّر',
+  dsTitle:'لوحة المنسّق', dsSub:'لفريق رعاية الطلبة. أدخل رمز المرور لعرض اتجاهات الجلسات دون أسماء.', dsPass:'رمز المرور', dsOpen:'فتح اللوحة',
+  footSci:'جلسة تدريب موجّهة — المقابلة التحفيزية · GROW · نظرية تقرير المصير',
+  phases:{followup:'أهلًا بعودتك',listen:'قصتك',scales:'أين أنت الآن',meaning:'لماذا يهمّ',goal:'هدفك',plan:'خطتك',commit:'التزامك',summary:'الخلاصة'},
+  impQ:'ما مدى أهمية حلّ هذا الأمر بالنسبة لك؟', confQ:'ما مدى ثقتك بأنك قادر؟', whyNot:'ما الذي يجعلها بهذا القدر، وليست أقل؟',
+  goalCap:'في سطر واحد، ما الذي تودّ أن يكون مختلفًا بحلول الأسبوع المقبل؟', stepCap:'خطوتك الأولى الصغيرة (شيء يمكنك فعله اليوم)', ifThen:'إذا… (لحظة أو محفّز)', ifThen2:'…فسوف (فعلك)',
+  commitLead:'لقد فكّرت بصدق هنا. اجعلها الآن التزامك:', commitCap:'ألتزم بأن…', likeQ:'ما مدى احتمالية قيامك بذلك؟',
+  recapTitle:'خطتك', rFocus:'التركيز', rGoal:'الهدف', rStep:'الخطوة الأولى', rCommit:'الالتزام',
+  doneHi:'هذه خطة حقيقية 🌱', doneBody:'عُد في أي وقت لتخبرني كيف سارت الأمور — خطوات صغيرة، كل يوم.', close:'إغلاق',
+  calmBanner:'إذا شعرت بثِقَل الآن، فلست مضطرًا لحمله وحدك.', calmLink:'افتح Calm Room',
+  total:'الجلسات', avgImp:'متوسط الأهمية', avgConf:'متوسط الثقة', avgLike:'متوسط الاحتمالية', flags:'إشارات المتابعة', recent:'الجلسات الأخيرة',
+  thStudent:'الطالب', thFocus:'التركيز', thCommit:'الالتزام', thLike:'الاحتمال', empty:'لا جلسات مسجّلة بعد.'
  }
 };
 function t(k){return (T[LANG][k]!==undefined)?T[LANG][k]:k;}
-
-/* ===================== State ===================== */
-var CONFIG={calmRoomUrl:'',wellbeingName:'Student Wellbeing Center'};
-var SESSION={id:'',student:'',program:'',year:'',lang:'en',concern:'',stage:'',motivator:'',arousal:'',basicNeed:false,before:4,after:null};
-var MESSAGES=[]; var step=0; var anon=false;
-var sel={arousal:'',concern:'',stage:'',motivator:'',basics:{}};
+function ph(k){return (T[LANG].phases&&T[LANG].phases[k])||k;}
 
 /* ===================== Backend API ===================== */
-/* Paste your Apps Script Web-App /exec URL between the quotes below. */
-var API_URL = "https://script.google.com/macros/s/AKfycbwNTLUH7uZBfDntaVLn7EYsIat1vqGEZ2pGb_nGxBwLUIF4rAA7ApkgpWC33L2xtR71/exec";
-/* e.g. https://script.google.com/macros/s/AKfyc.../exec */
+var API_URL = "https://script.google.com/macros/s/AKfycbwNTLUH7uZBfDntaVLn7EYsIat1vqGEZ2pGb_nGxBwLUIF4rAA7ApkgpWC33L2xtR71/exec";   /* e.g. https://script.google.com/macros/s/AKfyc.../exec */
 function api(body){
-  if(!API_URL || API_URL.indexOf('PASTE_YOUR')===0){
-    return Promise.reject(new Error('API_URL is not set — paste your Apps Script /exec URL into Index.html.'));
-  }
+  if(!API_URL || API_URL.indexOf('PASTE_YOUR')===0) return Promise.reject(new Error('API_URL is not set — paste your Apps Script /exec URL into Index.html.'));
   return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),redirect:'follow'})
-    .then(function(r){ return r.text().then(function(txt){
-        try{ return JSON.parse(txt); }
-        catch(e){
-          if(/accounts\.google\.com|signin|login/i.test(txt))
-            throw new Error('Got a Google sign-in page (HTTP '+r.status+'). Set the deployment access to "Anyone".');
-          throw new Error('Backend did not return JSON (HTTP '+r.status+'). Redeploy a NEW VERSION of the Apps Script web app, and check the /exec URL.');
-        }
-      });
-    }, function(netErr){ throw new Error('Network/CORS error reaching the backend. Check the /exec URL and that access is "Anyone". ('+netErr.message+')'); });
+    .then(function(r){return r.text().then(function(txt){
+      try{return JSON.parse(txt);}catch(e){
+        if(/accounts\.google\.com|signin|login/i.test(txt)) throw new Error('Got a Google sign-in page (HTTP '+r.status+'). Set deployment access to "Anyone".');
+        throw new Error('Backend did not return JSON (HTTP '+r.status+'). Redeploy a NEW VERSION of the web app.');
+      }});},
+      function(netErr){throw new Error('Network/CORS error reaching the backend. ('+netErr.message+')');});
 }
-function setConn(msg){var el=document.getElementById('connBanner'); if(!el)return;
-  el.innerHTML = msg ? ('<div class="banner" style="background:rgba(217,130,130,.12);border-color:rgba(217,130,130,.4)"><div class="ic">⚠️</div><div>'+msg+'</div></div>') : '';}
+function setConn(msg){var el=document.getElementById('connBanner');if(!el)return;
+  el.innerHTML=msg?('<div class="banner" style="background:rgba(217,130,130,.12);border-color:rgba(217,130,130,.4)"><div>⚠️</div><div>'+msg+'</div></div>'):'';}
+var CONFIG={calmRoomUrl:'',wellbeingName:'Student Wellbeing Center'};
+api({action:'getConfig'}).then(function(c){if(c&&c.calmRoomUrl!==undefined)CONFIG=c;setConn('');}).catch(function(e){setConn((LANG==='ar'?'تعذّر الاتصال بالخادم: ':"Can't reach the backend: ")+e.message);});
 
-/* On load: silently verify the backend is reachable; show the exact problem if not. */
-api({action:'getConfig'}).then(function(c){ if(c&&c.calmRoomUrl!==undefined)CONFIG=c; setConn(''); })
-  .catch(function(e){ setConn((LANG==='ar'?'تعذّر الاتصال بالخادم: ':"Can't reach the backend: ")+e.message); });
+/* ===================== State ===================== */
+var SESSION={id:'',student:'',program:'',year:'',lang:'en',focus:'',importance:'',confidence:'',reason:'',goal:'',firstStep:'',ifThen:'',commitment:'',likelihood:''};
+var MESSAGES=[];      // whole-session history for the AI (hidden seeds start with "[")
+var journey=[], jIdx=0, phase='', turnsThisPhase=0, anon=false;
 
 /* ===================== Lang + nav ===================== */
 function setLang(l){
-  LANG=l; SESSION.lang=l;
-  document.body.dir=(l==='ar')?'rtl':'ltr'; document.documentElement.lang=l;
-  document.getElementById('enBtn').classList.toggle('on',l==='en');
-  document.getElementById('arBtn').classList.toggle('on',l==='ar');
+  LANG=l;SESSION.lang=l;document.body.dir=(l==='ar')?'rtl':'ltr';document.documentElement.lang=l;
+  document.getElementById('enBtn').classList.toggle('on',l==='en');document.getElementById('arBtn').classList.toggle('on',l==='ar');
   document.querySelectorAll('[data-i]').forEach(function(el){el.textContent=t(el.getAttribute('data-i'));});
   document.getElementById('inp').placeholder=t('inpPlace');
-  renderArousal(); renderBasics(); renderConcerns(); renderStages(); renderMotivators(); renderTools();
-  updateNav();
+  if(phase)renderJourney();
 }
-function go(v){['coach','tools','dash'].forEach(function(x){document.getElementById(x).classList.toggle('on',x===v);
+function go(v){['coach','dash'].forEach(function(x){document.getElementById(x).classList.toggle('on',x===v);
   document.getElementById('tab'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('on',x===v);});}
+function toggleAnon(){anon=!anon;var i=document.getElementById('student');i.disabled=anon;if(anon)i.value='';i.placeholder=anon?'Anonymous':'Name or nickname';document.getElementById('anonBtn').classList.toggle('on',anon);}
 
-/* ===================== Option renderers ===================== */
-function optList(container,items,group){
-  var box=document.getElementById(container); box.innerHTML='';
-  items.forEach(function(it){
-    var d=document.createElement('div'); d.className='opt'+(sel[group]===it.v?' on':'');
-    d.innerHTML=(it.emo?'<span class="emo">'+it.emo+'</span>':'')+'<span>'+it.t+'</span>';
-    d.onclick=function(){sel[group]=it.v;optList(container,items,group);updateNav();};
-    box.appendChild(d);
-  });
-}
-function renderArousal(){optList('arousalOpts',t('arousal'),'arousal');}
-function renderStages(){optList('stageOpts',t('stages'),'stage');}
-function renderMotivators(){optList('motOpts',t('motivators'),'motivator');}
-function renderConcerns(){
-  var box=document.getElementById('concernChips'); box.innerHTML='';
-  t('concerns').forEach(function(c){var b=document.createElement('div');b.className='chip'+(sel.concern===c?' on':'');
-    b.textContent=c;b.onclick=function(){sel.concern=(sel.concern===c?'':c);renderConcerns();};box.appendChild(b);});
-}
-function renderBasics(){
-  var box=document.getElementById('basicOpts'); box.innerHTML='';
-  t('basics').forEach(function(b){
-    var lab=document.createElement('label'); lab.className='check';
-    var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!sel.basics[b.k];
-    cb.onchange=function(){sel.basics[b.k]=cb.checked;};
-    lab.appendChild(cb); lab.appendChild(document.createTextNode(' '+b.t)); box.appendChild(lab);
-  });
-}
-function toggleAnon(){anon=!anon;var inp=document.getElementById('student');inp.disabled=anon;if(anon)inp.value='';
-  inp.placeholder=anon?'Anonymous':'Name or nickname';document.getElementById('anonBtn').classList.toggle('on',anon);}
-
-/* ===================== Stepper ===================== */
-function showStep(){
-  document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('on',+s.getAttribute('data-step')===step);});
-  document.querySelectorAll('.prog i').forEach(function(d,i){d.classList.toggle('on',i<=step);});
-  document.getElementById('backBtn').style.display=step===0?'none':'';
-  updateNav();
-}
-function updateNav(){
-  var n=document.getElementById('nextBtn'); if(!n)return;
-  n.textContent=(step===3)?t('start'):t('next');
-  // Steps 0,1,3 optional; step 2 requires a readiness stage
-  var ok=true;
-  if(step===1 && !sel.arousal) ok=false;
-  if(step===2 && !sel.stage) ok=false;
-  n.disabled=!ok;
-}
-function nextStep(){ if(step<3){step++;showStep();} else {startSession();} }
-function prevStep(){ if(step>0){step--;showStep();} }
-
-/* ===================== Start session ===================== */
-function startSession(){
+/* ===================== Session control ===================== */
+var AI_PHASES={followup:1,listen:1,meaning:1,goal:1,plan:1,summary:1};
+function beginSession(){
   SESSION.id='M'+Date.now().toString(36);
   SESSION.student=anon?'Anonymous':(document.getElementById('student').value.trim()||'Anonymous');
   SESSION.program=document.getElementById('program').value.trim();
-  SESSION.year=document.getElementById('year').value;
-  SESSION.concern=sel.concern; SESSION.stage=sel.stage; SESSION.motivator=sel.motivator;
-  SESSION.arousal=sel.arousal; SESSION.basicNeed=!!(sel.basics.rest||sel.basics.safe);
-  SESSION.before=+document.getElementById('motBefore').value; SESSION.lang=LANG; MESSAGES=[];
-
-  document.getElementById('onboard').style.display='none';
+  SESSION.year=document.getElementById('year').value; SESSION.lang=LANG; MESSAGES=[];
+  journey=['listen','scales','meaning','goal','plan','commit','summary'];
+  var last=null; try{last=JSON.parse(localStorage.getItem('momentum_last')||'null');}catch(e){}
+  if(last&&last.commitment) journey.unshift('followup');
+  jIdx=0;
+  document.getElementById('welcome').style.display='none';
   document.getElementById('session').style.display='block';
+  enterPhase();
+}
+function ctxString(){
+  var p=[];
+  if(SESSION.focus)p.push('focus: '+SESSION.focus);
+  if(SESSION.importance!=='')p.push('importance '+SESSION.importance+'/10, confidence '+SESSION.confidence+'/10');
+  if(SESSION.reason)p.push('their reason: '+SESSION.reason);
+  if(SESSION.goal)p.push('goal: '+SESSION.goal);
+  if(SESSION.firstStep)p.push('first step: '+SESSION.firstStep);
+  if(SESSION.commitment)p.push('commitment: '+SESSION.commitment);
+  return p.join('; ');
+}
+function renderJourney(){
+  var j=document.getElementById('journey');j.innerHTML='';
+  journey.forEach(function(p,i){var d=document.createElement('i');if(i<=jIdx)d.classList.add('on');j.appendChild(d);});
+  document.getElementById('phaseTitle').textContent=ph(phase);
+}
+function enterPhase(){
+  phase=journey[jIdx]; turnsThisPhase=0; renderJourney();
+  document.getElementById('continueWrap').classList.remove('on');
+  var panel=document.getElementById('phasePanel'), comp=document.getElementById('composer');
+  panel.style.display='none'; panel.innerHTML=''; comp.style.display='flex';
   document.getElementById('chat').innerHTML='';
+  // distress banner link if Calm Room known
+  document.getElementById('sessionBanner').innerHTML='';
 
-  // Contextual banner
-  var slot=document.getElementById('bannerSlot'); slot.innerHTML='';
-  if(SESSION.basicNeed){ slot.appendChild(makeBanner('🫶', t('basicBanner'), true)); }
-  else if(SESSION.arousal==='high'){ slot.appendChild(makeBanner('🌊', t('calmBanner'), true)); }
+  if(phase==='scales'){ comp.style.display='none'; renderScales(); return; }
+  if(phase==='commit'){ comp.style.display='none'; renderCommit(); return; }
+  if(phase==='summary'){ comp.style.display='none'; openSummary(); return; }
 
-  var seed = sel.concern ? (T[LANG].seeds[sel.concern]||sel.concern)
-            : (LANG==='ar'?'أشعر بأنني غير متحفّز وعالق.':'I feel unmotivated and stuck.');
-  addMsg('user',seed); pushAndReply(seed);
+  // AI conversational phases (listen, meaning, goal, plan, followup)
+  var seed='[begin]';
+  if(phase==='followup'){var last=null;try{last=JSON.parse(localStorage.getItem('momentum_last')||'null');}catch(e){}
+    seed='[The student is returning. Their last commitment was: "'+((last&&last.commitment)||'')+'". Open the follow-up.]';}
+  if(phase==='goal'){ buildGoalPanel(); }
+  if(phase==='plan'){ buildPlanPanel(); }
+  requestCoach(seed);
 }
-function makeBanner(ic,text,withCalm){
-  var b=document.createElement('div'); b.className='banner';
-  var link=(withCalm&&CONFIG.calmRoomUrl)?(' <a href="'+CONFIG.calmRoomUrl+'" target="_blank" rel="noopener">'+t('calmLink')+' →</a>'):'';
-  b.innerHTML='<div class="ic">'+ic+'</div><div>'+text+link+'</div>'; return b;
-}
+function goNext(){ if(jIdx<journey.length-1){jIdx++;enterPhase();} }
 
-/* ===================== Chat ===================== */
-function addMsg(role,text){
-  var chat=document.getElementById('chat');
-  var d=document.createElement('div'); d.className='msg '+role; d.textContent=text;
-  if(role==='coach'){var s=document.createElement('span');s.className='spk';s.textContent=t('speak');
-    s.onclick=function(){speak(text);};d.appendChild(document.createElement('br'));d.appendChild(s);}
-  chat.appendChild(d); d.scrollIntoView({behavior:'smooth',block:'end'});
-}
+/* ---------- AI turn ---------- */
+function addMsg(role,text){var chat=document.getElementById('chat');var d=document.createElement('div');d.className='msg '+role;d.textContent=text;
+  if(role==='coach'){var s=document.createElement('span');s.className='spk';s.textContent=t('speak');s.onclick=function(){speak(text);};d.appendChild(document.createElement('br'));d.appendChild(s);}
+  chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});}
 function typing(on){var chat=document.getElementById('chat'),ex=document.getElementById('typing');
-  if(on&&!ex){var d=document.createElement('div');d.id='typing';d.className='typing';
-    d.innerHTML=t('thinking')+' <span class="dot"></span><span class="dot"></span><span class="dot"></span>';
-    chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});}else if(!on&&ex){ex.remove();}}
-function sendMsg(){var inp=document.getElementById('inp'),txt=inp.value.trim();if(!txt)return;inp.value='';addMsg('user',txt);pushAndReply(txt);}
-function pushAndReply(txt){
-  MESSAGES.push({role:'user',content:txt}); typing(true);
-  api({action:'coach',payload:{messages:MESSAGES,lang:LANG,sessionId:SESSION.id,student:SESSION.student,
-      stage:SESSION.stage,motivator:SESSION.motivator,arousal:SESSION.arousal,concern:SESSION.concern,basicNeed:SESSION.basicNeed}})
-    .then(function(r){typing(false);if(r&&r.reply){addMsg('coach',r.reply);MESSAGES.push({role:'assistant',content:r.reply});}else{throw new Error('no reply');}})
-    .catch(function(err){typing(false);addMsg('coach',(LANG==='ar'?'تعذّر الاتصال: ':"Couldn't connect: ")+((err&&err.message)?err.message:'unknown error'));});
+  if(on&&!ex){var d=document.createElement('div');d.id='typing';d.className='typing';d.innerHTML=t('thinking')+' <span class="dot"></span><span class="dot"></span><span class="dot"></span>';chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});}
+  else if(!on&&ex){ex.remove();}}
+function requestCoach(hiddenSeed){
+  if(hiddenSeed)MESSAGES.push({role:'user',content:hiddenSeed});
+  typing(true);
+  api({action:'coach',payload:{phase:phase,messages:MESSAGES,lang:LANG,context:ctxString(),sessionId:SESSION.id,student:SESSION.student}})
+    .then(function(r){typing(false);
+      if(r&&r.reply){addMsg('coach',r.reply);MESSAGES.push({role:'assistant',content:r.reply});
+        if(r.advance||turnsThisPhase>=3)showContinue();}
+      else{throw new Error((r&&r.error)?r.error:'server returned no reply');}})
+    .catch(function(err){typing(false);addMsg('coach',(LANG==='ar'?'تعذّر الاتصال: ':"Couldn't connect: ")+((err&&err.message)?err.message:'unknown'));});
 }
+function sendTurn(){var inp=document.getElementById('inp'),txt=inp.value.trim();if(!txt)return;inp.value='';addMsg('user',txt);
+  MESSAGES.push({role:'user',content:txt});turnsThisPhase++;
+  // capture light fields from the conversation
+  if(phase==='listen'&&!SESSION.focus)SESSION.focus=txt.slice(0,160);
+  typing(true);
+  api({action:'coach',payload:{phase:phase,messages:MESSAGES,lang:LANG,context:ctxString(),sessionId:SESSION.id,student:SESSION.student}})
+    .then(function(r){typing(false);
+      if(r&&r.reply){addMsg('coach',r.reply);MESSAGES.push({role:'assistant',content:r.reply});
+        if(r.advance||turnsThisPhase>=3)showContinue();}
+      else{throw new Error((r&&r.error)?r.error:'server returned no reply');}})
+    .catch(function(err){typing(false);addMsg('coach',(LANG==='ar'?'تعذّر الاتصال: ':"Couldn't connect: ")+((err&&err.message)?err.message:'unknown'));});
+}
+function showContinue(){ var w=document.getElementById('continueWrap'); w.classList.add('on');
+  document.getElementById('continueBtn').textContent = (jIdx>=journey.length-1)?t('finish'):t('continue'); }
 
-/* ===================== End session ===================== */
-function endSession(){
-  openModal('<button class="x" onclick="closeModal()">✕</button><h2 style="margin:4px 0 14px">'+t('afterQ')+'</h2>'+
-    '<div class="meter"><input type="range" id="motAfter" min="0" max="10" value="6" oninput="document.getElementById(\'motAfterVal\').textContent=this.value"><div class="val" id="motAfterVal">6</div></div>'+
-    '<button class="btn" style="margin-top:18px" onclick="saveSession()">'+t('saveBtn')+'</button>');
+/* ---------- Phase panels ---------- */
+function renderScales(){
+  var p=document.getElementById('phasePanel');p.style.display='block';
+  p.innerHTML='<label>'+t('impQ')+'</label><div class="meter"><input type="range" id="impR" min="0" max="10" value="5" oninput="document.getElementById(\'impV\').textContent=this.value"><div class="val" id="impV">5</div></div>'+
+    '<label style="margin-top:14px">'+t('confQ')+'</label><div class="meter"><input type="range" id="confR" min="0" max="10" value="5" oninput="document.getElementById(\'confV\').textContent=this.value"><div class="val" id="confV">5</div></div>'+
+    '<label style="margin-top:14px">'+t('whyNot')+'</label><textarea id="reasonT" rows="2"></textarea>';
+  var w=document.getElementById('continueWrap');w.classList.add('on');document.getElementById('continueBtn').textContent=t('continue');
+  document.getElementById('continueBtn').onclick=function(){
+    SESSION.importance=document.getElementById('impR').value;SESSION.confidence=document.getElementById('confR').value;
+    SESSION.reason=document.getElementById('reasonT').value.trim();
+    MESSAGES.push({role:'user',content:'[My importance is '+SESSION.importance+'/10 and confidence '+SESSION.confidence+'/10. '+(SESSION.reason?('What makes it that high: '+SESSION.reason):'')+']'});
+    document.getElementById('continueBtn').onclick=goNext; goNext();
+  };
 }
-function saveSession(){
-  SESSION.after=+document.getElementById('motAfter').value;
-  var summary=MESSAGES.slice(-6).map(function(m){return (m.role==='user'?'S: ':'C: ')+m.content;}).join('\n');
-  api({action:'save',payload:{sessionId:SESSION.id,student:SESSION.student,program:SESSION.program,year:SESSION.year,
-    lang:SESSION.lang,concern:SESSION.concern,stage:SESSION.stage,motivator:SESSION.motivator,arousal:SESSION.arousal,
-    basicNeed:SESSION.basicNeed,motivationBefore:SESSION.before,motivationAfter:SESSION.after,technique:'coach-chat',summary:summary}}).catch(function(){});
-  var low=SESSION.after<=3||SESSION.basicNeed;
-  var calm=(low&&CONFIG.calmRoomUrl)?(' <a href="'+CONFIG.calmRoomUrl+'" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">'+t('calmLink')+' →</a>'):'';
-  openModal('<button class="x" onclick="finishReset()">✕</button><div style="text-align:center;padding:10px 4px">'+
-    '<div style="font-size:46px">'+(low?'💙':'🌱')+'</div><h2 style="margin:10px 0 6px">'+(low?t('savedLow'):t('savedHi'))+'</h2>'+
-    '<p class="sub" style="margin:0 auto;max-width:360px">'+(low?t('savedLowBody')+calm:t('savedBody'))+'</p>'+
-    '<button class="btn" style="margin-top:20px" onclick="finishReset()">'+t('close')+'</button></div>');
+function buildGoalPanel(){ var p=document.getElementById('phasePanel');p.style.display='block';
+  p.innerHTML='<label>'+t('goalCap')+'</label><textarea id="goalT" rows="2" oninput="SESSION.goal=this.value"></textarea>'; }
+function buildPlanPanel(){ var p=document.getElementById('phasePanel');p.style.display='block';
+  p.innerHTML='<label>'+t('stepCap')+'</label><textarea id="stepT" rows="2" oninput="SESSION.firstStep=this.value"></textarea>'+
+    '<div class="row" style="margin-top:10px"><div><label>'+t('ifThen')+'</label><input type="text" id="ifT" oninput="updIfThen()"></div><div><label>'+t('ifThen2')+'</label><input type="text" id="thenT" oninput="updIfThen()"></div></div>'; }
+function updIfThen(){var a=document.getElementById('ifT'),b=document.getElementById('thenT');if(a&&b)SESSION.ifThen=(a.value&&b.value)?('If '+a.value+', then I will '+b.value):'';}
+function renderCommit(){
+  var p=document.getElementById('phasePanel');p.style.display='block';
+  var low=(CONFIG.calmRoomUrl)?'':'';
+  p.innerHTML='<p class="sub" style="margin:0 0 10px">'+t('commitLead')+'</p>'+
+    '<label>'+t('commitCap')+'</label><textarea id="commitT" rows="2" oninput="SESSION.commitment=this.value"></textarea>'+
+    '<label style="margin-top:14px">'+t('likeQ')+'</label><div class="meter"><input type="range" id="likeR" min="0" max="10" value="7" oninput="document.getElementById(\'likeV\').textContent=this.value"><div class="val" id="likeV">7</div></div>';
+  var w=document.getElementById('continueWrap');w.classList.add('on');document.getElementById('continueBtn').textContent=t('continue');
+  document.getElementById('continueBtn').onclick=function(){
+    SESSION.commitment=document.getElementById('commitT').value.trim();SESSION.likelihood=document.getElementById('likeR').value;
+    document.getElementById('continueBtn').onclick=goNext; goNext();
+  };
 }
-function finishReset(){closeModal();document.getElementById('session').style.display='none';
-  document.getElementById('onboard').style.display='block';
-  sel={arousal:'',concern:'',stage:'',motivator:'',basics:{}}; step=0; showStep();
-  renderArousal();renderBasics();renderConcerns();renderStages();renderMotivators();}
-
-/* ===================== Toolkit ===================== */
-function renderTools(){
-  var grid=document.getElementById('toolGrid'); grid.innerHTML='';
-  t('tools').forEach(function(tool){
-    var c=document.createElement('div'); c.className='tool';
-    c.innerHTML='<div class="ic">'+tool.ic+'</div><h3>'+tool.h+'</h3><small>'+tool.s+'</small>'+
-      '<span class="sci">'+tool.sci+'</span><span class="stg">'+t('stageLbl')+': '+tool.stg+'</span>';
-    c.onclick=function(){openTool(tool);}; grid.appendChild(c);
-  });
+function openSummary(){
+  renderJourney();
+  document.getElementById('chat').innerHTML='';
+  // deterministic recap card (always shown)
+  var recap='<div class="recap"><div style="font-weight:800;margin-bottom:6px">'+t('recapTitle')+'</div>'+
+    (SESSION.focus?('<div><b>'+t('rFocus')+':</b> '+esc(SESSION.focus)+'</div>'):'')+
+    (SESSION.goal?('<div><b>'+t('rGoal')+':</b> '+esc(SESSION.goal)+'</div>'):'')+
+    (SESSION.firstStep?('<div><b>'+t('rStep')+':</b> '+esc(SESSION.firstStep)+'</div>'):'')+
+    (SESSION.ifThen?('<div>'+esc(SESSION.ifThen)+'</div>'):'')+
+    (SESSION.commitment?('<div><b>'+t('rCommit')+':</b> '+esc(SESSION.commitment)+'</div>'):'')+'</div>';
+  document.getElementById('phasePanel').style.display='block';
+  document.getElementById('phasePanel').innerHTML=recap;
+  // warm AI summary
+  requestCoach('[Close the session now with a warm summary and encouragement.]');
+  var w=document.getElementById('continueWrap');w.classList.add('on');
+  var b=document.getElementById('continueBtn');b.textContent=t('finish');b.onclick=finishSession;
 }
-function openTool(tool){ if(tool.ai)return openAITool(tool); if(tool.k==='woop')return openWOOP(); if(tool.k==='ifthen')return openIfThen(); if(tool.k==='focus')return openFocus(); }
-function openAITool(tool){
-  openModal('<button class="x" onclick="closeModal()">✕</button><h2 style="margin:4px 0 4px">'+tool.ic+' '+tool.h+'</h2>'+
-    '<p class="sub">'+tool.s+' <span class="sci">'+tool.sci+'</span></p>'+
-    '<label>'+tool.ask+'</label><textarea id="toolIn" rows="2"></textarea>'+
-    '<button class="btn" id="toolRun" style="margin-top:14px" onclick="runAITool(\''+tool.k+'\')">'+t('run')+'</button>'+
-    '<div class="out" id="toolOut"></div>');
+function finishSession(){
+  var likelihood=Number(SESSION.likelihood);
+  var followUp=new Date(Date.now()+2*864e5);var fu=followUp.toISOString().slice(0,10);
+  try{localStorage.setItem('momentum_last',JSON.stringify({commitment:SESSION.commitment,on:fu}));}catch(e){}
+  api({action:'save',payload:{sessionId:SESSION.id,student:SESSION.student,program:SESSION.program,year:SESSION.year,lang:SESSION.lang,
+    focus:SESSION.focus,importance:SESSION.importance,confidence:SESSION.confidence,reason:SESSION.reason,goal:SESSION.goal,
+    firstStep:SESSION.firstStep,ifThen:SESSION.ifThen,commitment:SESSION.commitment,likelihood:SESSION.likelihood,followUpOn:fu}}).catch(function(){});
+  var calm=(isFinite(likelihood)&&likelihood<=2&&CONFIG.calmRoomUrl)?('<p class="sub" style="margin-top:10px">'+t('calmBanner')+' <a href="'+CONFIG.calmRoomUrl+'" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">'+t('calmLink')+' →</a></p>'):'';
+  document.getElementById('session').innerHTML='<div style="text-align:center;padding:20px 6px"><div style="font-size:46px">🌱</div>'+
+    '<h2 style="margin:10px 0 6px">'+t('doneHi')+'</h2><p class="sub" style="max-width:360px;margin:0 auto">'+t('doneBody')+'</p>'+calm+
+    '<button class="btn" style="margin-top:20px;max-width:240px;margin-left:auto;margin-right:auto" onclick="location.reload()">'+t('close')+'</button></div>';
 }
-function runAITool(kind){
-  var val=document.getElementById('toolIn').value.trim(); if(!val)return;
-  var btn=document.getElementById('toolRun'); btn.disabled=true; btn.textContent='…';
-  var out=document.getElementById('toolOut'); out.textContent='';
-  api({action:'tool',kind:kind,input:val,lang:LANG})
-    .then(function(r){btn.disabled=false;btn.textContent=t('again');var rep=(r&&r.reply)?r.reply:'';out.textContent=rep;
-      var s=document.createElement('div');s.className='spk';s.style.marginTop='8px';s.textContent=t('speak');
-      s.onclick=function(){speak(rep);};out.appendChild(document.createElement('br'));out.appendChild(s);})
-    .catch(function(){btn.disabled=false;btn.textContent=t('run');out.textContent='⚠︎ '+(LANG==='ar'?'خطأ في الاتصال.':'Connection error.');});
-}
-function field(label,id){return '<label>'+label+'</label><textarea id="'+id+'" rows="2"></textarea>';}
-function openWOOP(){var w=T[LANG].woop;
-  openModal('<button class="x" onclick="closeModal()">✕</button><h2 style="margin:4px 0 12px">🌱 WOOP</h2>'+
-    field(w.w,'wW')+field(w.o,'wO')+field(w.ob,'wOb')+'<label>'+w.p+'</label><textarea id="wP" rows="2"></textarea>'+
-    '<button class="btn" style="margin-top:14px" onclick="buildWOOP()">'+w.make+'</button><div class="out" id="woopOut"></div>');}
-function buildWOOP(){var w=T[LANG].woop,g=function(id){return document.getElementById(id).value.trim();};
-  document.getElementById('woopOut').textContent='⭐ '+w.res+'\n\n• '+g('wW')+'\n• '+g('wO')+'\n• '+g('wOb')+'\n➡️ '+g('wP');}
-function openIfThen(){var f=T[LANG].ifthen;
-  openModal('<button class="x" onclick="closeModal()">✕</button><h2 style="margin:4px 0 12px">⚡ If-Then</h2>'+
-    '<label>'+f.sit+'</label><input type="text" id="itS" placeholder="'+f.ex1+'"><label style="margin-top:12px">'+f.act+'</label><input type="text" id="itA" placeholder="'+f.ex2+'">'+
-    '<button class="btn" style="margin-top:14px" onclick="buildIfThen()">'+f.make+'</button><div class="out" id="itOut"></div>');}
-function buildIfThen(){var f=T[LANG].ifthen,s=document.getElementById('itS').value.trim(),a=document.getElementById('itA').value.trim();if(!s||!a)return;
-  document.getElementById('itOut').textContent=(LANG==='ar')?('⚡ '+f.res+'\n\nإذا '+s+'، فسوف '+a+'.'):('⚡ '+f.res+'\n\nIf '+s+', then I will '+a+'.');}
-var ft=null,fsec=1500;
-function openFocus(){var f=T[LANG].focus;fsec=1500;if(ft){clearInterval(ft);ft=null;}
-  openModal('<button class="x" onclick="stopFocus();closeModal()">✕</button><div class="timer"><h2 style="margin:4px 0">⏱️ '+f.title+'</h2>'+
-    '<p class="sub">'+f.go+'</p><div class="clock" id="clock">25:00</div><div class="seg"><button onclick="startFocus()">'+f.start+'</button>'+
-    '<button onclick="pauseFocus()">'+f.pause+'</button><button onclick="resetFocus()">'+f.reset+'</button></div><div class="out" id="fOut"></div></div>');}
-function tickFocus(){fsec--;if(fsec<=0){clearInterval(ft);ft=null;fsec=0;document.getElementById('fOut').textContent=T[LANG].focus.done;speak(T[LANG].focus.done);}
-  var m=Math.floor(fsec/60),s=fsec%60;document.getElementById('clock').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
-function startFocus(){if(ft)return;ft=setInterval(tickFocus,1000);}
-function pauseFocus(){if(ft){clearInterval(ft);ft=null;}}
-function resetFocus(){pauseFocus();fsec=1500;var c=document.getElementById('clock');if(c)c.textContent='25:00';var o=document.getElementById('fOut');if(o)o.textContent='';}
-function stopFocus(){pauseFocus();}
 
 /* ===================== Dashboard ===================== */
 function loadDash(){var pc=document.getElementById('passcode').value.trim();document.getElementById('dashErr').textContent='';
-  api({action:'dashboard',passcode:pc}).then(renderDash).catch(function(e){document.getElementById('dashErr').textContent='⚠︎ '+((e&&e.message)?e.message:'Connection error');});}
-function breakdown(title,obj){
-  var entries=Object.keys(obj||{}).map(function(k){return [k,obj[k]];}).filter(function(e){return e[0]&&e[0]!=='Unspecified';}).sort(function(a,b){return b[1]-a[1];});
-  if(!entries.length) return '';
-  var max=entries[0][1], html='<h3 style="margin:16px 0 8px;font-size:14px">'+title+'</h3>';
-  entries.forEach(function(c){html+='<div style="font-size:13px;margin-bottom:9px"><div style="display:flex;justify-content:space-between"><span>'+esc(c[0])+
-    '</span><span style="color:var(--mut)">'+c[1]+'</span></div><div class="bar"><i style="width:'+Math.round(c[1]/max*100)+'%"></i></div></div>';});
-  return html;
-}
+  api({action:'dashboard',passcode:pc}).then(renderDash).catch(function(e){document.getElementById('dashErr').textContent='⚠︎ '+((e&&e.message)?e.message:'error');});}
 function renderDash(d){
   if(!d.ok){document.getElementById('dashErr').textContent='⚠︎ '+(d.error||'Error');return;}
-  document.getElementById('dashGate').style.display='none';
-  var box=document.getElementById('dashData'); box.style.display='block';
+  document.getElementById('dashGate').style.display='none';var box=document.getElementById('dashData');box.style.display='block';
   var html='<div class="card"><h2>'+t('tabDash')+'</h2><div class="stats">'+
-    stat(d.total,t('total'),'')+stat(d.before,t('before'),'')+stat(d.after,t('after'),'')+
-    stat((d.avgChange>=0?'+':'')+d.avgChange,t('change'),'up')+'</div>'+
-    '<div style="margin-top:11px" class="stat flag"><div class="n">'+d.redirects+'</div><div class="l">'+t('flags')+'</div></div>';
-  html+=breakdown(t('byStage'),d.stages)+breakdown(t('byConcern'),d.concerns)+breakdown(t('byMot'),d.motivators)+breakdown(t('byArousal'),d.arousal)+'</div>';
+    stat(d.total,t('total'))+stat(d.avgImp,t('avgImp'))+stat(d.avgConf,t('avgConf'))+stat(d.avgLike,t('avgLike'))+'</div>'+
+    '<div class="stat" style="margin-top:11px"><div class="n" style="color:var(--bad)">'+d.flags+'</div><div class="l">'+t('flags')+'</div></div></div>';
   html+='<div class="card"><h3 style="margin:0 0 6px;font-size:14px">'+t('recent')+'</h3>';
-  if(!d.recent.length){html+='<p class="sub">'+t('empty')+'</p>';}
-  else{html+='<div style="overflow:auto"><table><tr><th>'+t('thStudent')+'</th><th>'+t('thStage')+'</th><th>'+t('thB')+'</th><th>'+t('thA')+'</th></tr>';
-    d.recent.forEach(function(r){html+='<tr><td>'+esc(r.student)+(r.redirect?' <span class="pill r">!</span>':'')+'</td><td>'+esc(r.stage||'-')+
-      '</td><td>'+(r.before!==''?r.before:'-')+'</td><td>'+(r.after!==''?r.after:'-')+'</td></tr>';});
+  if(!d.recent||!d.recent.length){html+='<p class="sub">'+t('empty')+'</p>';}
+  else{html+='<div style="overflow:auto"><table><tr><th>'+t('thStudent')+'</th><th>'+t('thFocus')+'</th><th>'+t('thCommit')+'</th><th>'+t('thLike')+'</th></tr>';
+    d.recent.forEach(function(r){html+='<tr><td>'+esc(r.student)+(r.flag?' <span class="pill">!</span>':'')+'</td><td>'+esc(r.focus||'-')+'</td><td>'+esc((r.commitment||'-')).slice(0,60)+'</td><td>'+(r.likelihood!==''?r.likelihood:'-')+'</td></tr>';});
     html+='</table></div>';}
-  html+='</div>'; box.innerHTML=html;
+  html+='</div>';box.innerHTML=html;
 }
-function stat(n,l,cls){return '<div class="stat '+cls+'"><div class="n">'+n+'</div><div class="l">'+l+'</div></div>';}
+function stat(n,l){return '<div class="stat"><div class="n">'+n+'</div><div class="l">'+l+'</div></div>';}
 function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
 
 /* ===================== Voice ===================== */
-var voices=[];
-function loadVoices(){voices=window.speechSynthesis?speechSynthesis.getVoices():[];}
+var voices=[];function loadVoices(){voices=window.speechSynthesis?speechSynthesis.getVoices():[];}
 if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
-function speak(text){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);
-  u.lang=(LANG==='ar')?'ar-SA':'en-US';u.rate=.98;u.pitch=1.02;
-  var v=voices.filter(function(x){return x.lang&&x.lang.indexOf(LANG==='ar'?'ar':'en')===0;})[0];if(v)u.voice=v;speechSynthesis.speak(u);}
+function speak(text){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=(LANG==='ar')?'ar-SA':'en-US';u.rate=.98;u.pitch=1.02;var v=voices.filter(function(x){return x.lang&&x.lang.indexOf(LANG==='ar'?'ar':'en')===0;})[0];if(v)u.voice=v;speechSynthesis.speak(u);}
 var rec=null,recOn=false;
 function toggleMic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,btn=document.getElementById('micBtn');
-  if(!SR){alert(LANG==='ar'?'الإدخال الصوتي غير مدعوم في هذا المتصفح.':'Voice input is not supported in this browser.');return;}
-  if(recOn){rec.stop();return;}
-  rec=new SR();rec.lang=(LANG==='ar')?'ar-SA':'en-US';rec.interimResults=false;
+  if(!SR){alert(LANG==='ar'?'الإدخال الصوتي غير مدعوم.':'Voice input is not supported in this browser.');return;}
+  if(recOn){rec.stop();return;}rec=new SR();rec.lang=(LANG==='ar')?'ar-SA':'en-US';rec.interimResults=false;
   rec.onstart=function(){recOn=true;btn.classList.add('rec');};rec.onend=function(){recOn=false;btn.classList.remove('rec');};
-  rec.onerror=function(){recOn=false;btn.classList.remove('rec');};
-  rec.onresult=function(e){document.getElementById('inp').value=e.results[0][0].transcript;};rec.start();}
-
-/* ===================== Modal ===================== */
-function openModal(html){document.getElementById('modalBody').innerHTML=html;document.getElementById('modalBack').classList.add('on');}
-function closeModal(){document.getElementById('modalBack').classList.remove('on');if(ft){clearInterval(ft);ft=null;}}
+  rec.onerror=function(){recOn=false;btn.classList.remove('rec');};rec.onresult=function(e){document.getElementById('inp').value=e.results[0][0].transcript;};rec.start();}
 
 /* ===================== Init ===================== */
-setLang('en'); showStep();
+setLang('en');
 </script>
 </body>
 </html>
