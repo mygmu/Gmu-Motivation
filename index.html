@@ -132,7 +132,7 @@
 
 <script>
 /* ---------- Backend API ---------- */
-var API_URL = "https://script.google.com/macros/s/AKfycbwNTLUH7uZBfDntaVLn7EYsIat1vqGEZ2pGb_nGxBwLUIF4rAA7ApkgpWC33L2xtR71/exec";  /* e.g. https://script.google.com/macros/s/AKfyc.../exec */
+var API_URL = "PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE";  /* e.g. https://script.google.com/macros/s/AKfyc.../exec */
 function api(body){
   if(!API_URL || API_URL.indexOf('PASTE_YOUR')===0) return Promise.reject(new Error('API_URL is not set — paste your Apps Script /exec URL into Index.html.'));
   return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),redirect:'follow'})
@@ -149,8 +149,13 @@ function setConn(m){document.getElementById('connBanner').innerHTML=m?('<div cla
 var CFG={theories:[],cases:[]}, CASE=null, MESSAGES=[], theory1='', theory2='', comparing=false;
 var SID='S'+Date.now().toString(36);
 
-api({action:'getConfig'}).then(function(c){ if(!c||!c.ok){throw new Error((c&&c.error)||'config error');} CFG=c; fillSelectors(); setConn(''); })
-  .catch(function(e){ setConn("Can't reach the backend: "+e.message); });
+api({action:'getConfig'}).then(function(c){
+    if(c&&c.ok&&c.theories&&c.cases){ CFG=c; fillSelectors(); setConn(''); return; }
+    if(c&&(c.app||c.version!==undefined||c.calmRoomUrl!==undefined)){
+      throw new Error('The backend is running an OLD version. In the Apps Script editor: Deploy → Manage deployments → edit → Version: New version → Deploy.'); }
+    throw new Error((c&&c.error)||'Unexpected response from the backend.');
+  })
+  .catch(function(e){ setConn(e.message); });
 
 function fillSelectors(){
   var cs=document.getElementById('caseSel');
