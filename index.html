@@ -164,6 +164,7 @@ function setConn(m){document.getElementById('connBanner').innerHTML=m?('<div cla
 /* ---------- State ---------- */
 var CFG={theories:[],cases:[]}, CASE=null, MESSAGES=[], theory1='', theory2='', comparing=false;
 var MODE='sample', CUSTOMTEXT='';
+var EXPECTED_BACKEND='motivaai-2026-12-16';   // must match BACKEND_VERSION in Code.gs
 var SID='S'+Date.now().toString(36);
 var EXAMPLE='<b>Example — include as much as you like:</b>\nName & age: Khalid, 48\nCondition / context: Newly diagnosed high cholesterol; drives a taxi for long hours.\nOpening line: “The doctor says change my diet, but I eat on the road all day.”\nHidden barriers (shown only when asked): irregular meals, little knowledge of healthy options, doubts that small changes help.\nValues: providing for his family, independence.\nSocial context: lives with wife and three children; eats most meals out.\nHow the patient reacts: opens up to practical, realistic options; resists being told to change everything at once.';
 document.getElementById('exampleBox').innerHTML=EXAMPLE;
@@ -178,12 +179,21 @@ function updateStart(){var ok=(MODE==='sample')?!!document.getElementById('caseS
 function caseFields(){return (MODE==='custom')?{customCase:CUSTOMTEXT}:{caseId:CASE?CASE.id:''};}
 
 api({action:'getConfig'}).then(function(c){
-    if(c&&c.ok&&c.theories&&c.cases){ CFG=c; fillSelectors(); setConn(''); return; }
+    if(c&&c.ok&&c.theories&&c.cases){
+      CFG=c; fillSelectors();
+      if(c.backendVersion!==EXPECTED_BACKEND){
+        setConn('Your Apps Script backend is an OLDER version, so newer features (such as custom cases) will not work. In the Apps Script editor: Deploy → Manage deployments → edit → Version: New version → Deploy.');
+      } else { setConn(''); }
+      return;
+    }
     if(c&&(c.app||c.version!==undefined||c.calmRoomUrl!==undefined)){
       throw new Error('The backend is running an OLD version. In the Apps Script editor: Deploy → Manage deployments → edit → Version: New version → Deploy.'); }
     throw new Error((c&&c.error)||'Unexpected response from the backend.');
   })
   .catch(function(e){ setConn(e.message); });
+function patientErr(e){var m=(e&&e.message)||'unknown';
+  if(/unknown case/i.test(m)) m='the backend is an OLDER version — redeploy a NEW VERSION of the Apps Script (Deploy → Manage deployments → New version).';
+  return '(Problem: '+m+')';}
 
 function fillSelectors(){
   var cs=document.getElementById('caseSel');
@@ -230,7 +240,7 @@ function openPatient(){
   typing(true);
   api({action:'patient',payload:Object.assign({messages:[{role:'user',content:'[Begin the consultation by giving your opening statement as the patient, based on the details provided. One or two sentences only.]'}]},caseFields())})
     .then(function(r){typing(false);var op=(r&&r.reply)?r.reply:'Hello, doctor.';CASE.opening=op;addMsg('patient',op);MESSAGES.push({role:'assistant',content:op});})
-    .catch(function(e){typing(false);addMsg('patient','(Connection problem: '+((e&&e.message)||'unknown')+')');});
+    .catch(function(e){typing(false);addMsg('patient',''+patientErr(e)+'');});
 }
 function addMsg(role,text){
   var chat=document.getElementById('chat');var d=document.createElement('div');d.className='msg '+role;
@@ -245,7 +255,7 @@ function sendTurn(){
   addMsg('student',txt);MESSAGES.push({role:'user',content:txt});typing(true);
   api({action:'patient',payload:Object.assign({messages:MESSAGES},caseFields())})
     .then(function(r){typing(false);if(r&&r.reply){addMsg('patient',r.reply);MESSAGES.push({role:'assistant',content:r.reply});}else{throw new Error((r&&r.error)||'no reply');}})
-    .catch(function(e){typing(false);addMsg('patient','(Connection problem: '+((e&&e.message)||'unknown')+')');});
+    .catch(function(e){typing(false);addMsg('patient',''+patientErr(e)+'');});
 }
 
 /* ---------- Theory ---------- */
