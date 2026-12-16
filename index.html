@@ -3,195 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Momentum — AI Motivation Coach</title>
+<title>MotivaAI — Virtual Patient Simulation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#eef3f4; --bg2:#f7fafa; --card:#fff; --card2:#f1f6f6;
-    --ink:#273a44; --mut:#5c7482; --line:#e3ebee;
-    --brand:#2f8f86; --brand2:#4aa699; --amber:#e3a06f; --good:#2f9e7a; --bad:#d98282;
-    --radius:18px; --grad:linear-gradient(135deg,#2f8f86,#3f9a84 55%,#7bc0a6);
+    --bg:#eef2f5; --bg2:#f6f9fb; --card:#fff; --card2:#eef4f7;
+    --ink:#20323c; --mut:#5a6f7c; --line:#dde7ec;
+    --brand:#2f7f8f; --brand2:#4aa0a9; --accent:#e0a35e; --good:#2f9e7a; --bad:#d98282;
+    --radius:16px; --grad:linear-gradient(135deg,#2f7f8f,#3f94932 55%,#64b3a8);
   }
   *{box-sizing:border-box} html,body{margin:0;padding:0}
-  body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;
-    background:radial-gradient(1100px 650px at 85% -12%,#e2f0ec 0,transparent 55%),radial-gradient(900px 600px at -12% 112%,#e6eef6 0,transparent 55%),var(--bg);
+  body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1100px 650px at 85% -12%,#dfeef0 0,transparent 55%),radial-gradient(900px 600px at -12% 112%,#e6edf5 0,transparent 55%),var(--bg);
     color:var(--ink);min-height:100vh}
-  body[dir="rtl"]{font-family:"Noto Sans Arabic","Nunito","Segoe UI",system-ui,sans-serif}
-  .wrap{max-width:720px;margin:0 auto;padding:0 16px 120px}
-  header{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(247,250,250,.86);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px}
-  header .brand{display:flex;align-items:center;gap:11px;font-weight:800}
-  .logo{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-size:20px;box-shadow:0 6px 16px rgba(47,143,134,.38)}
-  header .tag{font-size:11px;color:var(--mut);font-weight:600;margin-top:1px}
-  header .spacer{flex:1}
-  .langtog{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-  .langtog button{background:transparent;color:var(--mut);border:0;padding:7px 13px;font-weight:700;cursor:pointer;font-size:13px}
-  .langtog button.on{background:var(--brand);color:#fff}
-  .tabs{display:flex;gap:8px;margin:16px 0 18px}
-  .tabs button{flex:1;background:var(--card);color:var(--mut);border:1px solid var(--line);padding:11px 8px;border-radius:14px;font-weight:700;cursor:pointer;font-size:13.5px}
-  .tabs button.on{color:#fff;background:var(--brand);border-color:transparent;box-shadow:0 6px 16px rgba(47,143,134,.3)}
-  .view{display:none;animation:fade .25s ease}.view.on{display:block}
-  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:0 10px 28px rgba(45,70,80,.08)}
-  .card h2{margin:0 0 4px;font-size:18px}.card p.sub{margin:0 0 14px;color:var(--mut);font-size:13.5px;line-height:1.5}
-  label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:0 0 6px}
-  input[type=text],select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 13px;font-size:15px;font-family:inherit;outline:none}
-  input:focus,select:focus,textarea:focus{border-color:var(--brand)} textarea{resize:vertical;min-height:62px}
-  .row{display:flex;gap:10px}.row>*{flex:1}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--grad);color:#fff;border:0;border-radius:13px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(47,143,134,.32)}
-  .btn:active{transform:translateY(1px)} .btn.ghost{background:var(--card2);box-shadow:none;border:1px solid var(--line);color:var(--ink)} .btn.sm{width:auto;padding:10px 15px;font-size:13.5px} .btn[disabled]{opacity:.5;cursor:not-allowed}
-  /* journey progress */
-  .journey{display:flex;gap:6px;margin-bottom:6px}
-  .journey i{flex:1;height:6px;border-radius:999px;background:var(--card2);transition:.2s}
-  .journey i.on{background:var(--grad)}
-  .phaseTitle{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.3px;margin:6px 0 10px}
-  /* chat */
-  #chat{display:flex;flex-direction:column;gap:11px;min-height:40px}
-  .msg{max-width:88%;padding:12px 14px;border-radius:16px;font-size:14.5px;line-height:1.55;white-space:pre-wrap}
-  .msg.coach{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:5px}
-  .msg.user{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:5px}
-  body[dir=rtl] .msg.coach{border-bottom-left-radius:16px;border-bottom-right-radius:5px}
-  body[dir=rtl] .msg.user{border-bottom-right-radius:16px;border-bottom-left-radius:5px}
-  .msg .spk{display:inline-block;margin-top:7px;font-size:12px;color:var(--mut);cursor:pointer}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px 100px}
+  header{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(246,249,251,.9);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px}
+  .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#2f7f8f,#64b3a8);display:grid;place-items:center;font-size:20px;color:#fff;box-shadow:0 6px 16px rgba(47,127,143,.35)}
+  header .brand{font-weight:800;font-size:16px}header .tag{font-size:11px;color:var(--mut);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:0 8px 24px rgba(40,70,85,.07)}
+  .card h2{margin:0 0 4px;font-size:17px}.card h3{margin:0 0 8px;font-size:14px}
+  .card p.sub{margin:0 0 14px;color:var(--mut);font-size:13px;line-height:1.5}
+  .step{font-size:11px;font-weight:800;color:var(--brand);letter-spacing:.4px;text-transform:uppercase;margin-bottom:6px}
+  label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:12px 0 6px}
+  input[type=text],select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:11px;color:var(--ink);padding:11px 12px;font-size:15px;font-family:inherit;outline:none}
+  select:focus,textarea:focus,input:focus{border-color:var(--brand)} textarea{resize:vertical;min-height:60px}
+  .profile{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;font-size:14px;line-height:1.55}
+  .profile .nm{font-weight:800;font-size:15px}.profile .op{margin-top:8px;font-style:italic;color:var(--ink);border-left:3px solid var(--brand);padding-left:10px}
+  .hint{background:rgba(224,163,94,.12);border:1px solid rgba(224,163,94,.32);border-radius:11px;padding:11px 13px;margin-top:8px;font-size:13px;line-height:1.5;color:#6b4a28;display:none}
+  .hint.on{display:block}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#2f7f8f,#54a79f);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 7px 18px rgba(47,127,143,.3)}
+  .btn:active{transform:translateY(1px)} .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  .btn.block{width:100%}
+  .ctrls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .ctrls .btn{flex:0 0 auto;padding:10px 13px;font-size:13px}
+  #chat{display:flex;flex-direction:column;gap:11px;min-height:40px;max-height:52vh;overflow:auto;padding:4px 2px}
+  .msg{max-width:88%;padding:11px 14px;border-radius:15px;font-size:14.5px;line-height:1.55;white-space:pre-wrap}
+  .msg.patient{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:4px}
+  .msg.patient .who{display:block;font-size:11px;font-weight:800;color:var(--brand);margin-bottom:3px}
+  .msg.student{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:4px}
   .typing{align-self:flex-start;color:var(--mut);font-size:13px;padding:6px 4px}
   .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mut);margin:0 2px;animation:bb 1s infinite}
   .dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
   @keyframes bb{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
   .composer{display:flex;gap:9px;align-items:flex-end;margin-top:12px}
-  .composer textarea{min-height:48px;max-height:120px}
-  .iconbtn{width:48px;height:48px;flex:0 0 48px;border-radius:13px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:19px;cursor:pointer;display:grid;place-items:center}
-  .iconbtn.send{background:var(--grad);border:0;color:#fff} .iconbtn.rec{background:var(--bad);border:0;color:#fff;animation:pulse 1.2s infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,130,130,.5)}50%{box-shadow:0 0 0 9px rgba(217,130,130,0)}}
-  .panel{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
-  .meter{display:flex;align-items:center;gap:14px;margin-top:8px}
-  .meter input[type=range]{flex:1;accent-color:var(--amber)}
-  .meter .val{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800;background:var(--card2);border:2px solid var(--amber)}
-  .continueWrap{margin-top:14px;display:none}.continueWrap.on{display:block}
-  .banner{display:flex;gap:11px;align-items:flex-start;background:rgba(227,160,111,.12);border:1px solid rgba(227,160,111,.35);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:13px;line-height:1.5}
-  .banner a{color:var(--brand);font-weight:700;text-decoration:none}
-  .recap{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;font-size:14px;line-height:1.6}
-  .recap b{color:var(--brand)}
-  .note{font-size:12px;color:var(--mut);background:rgba(227,160,111,.12);border:1px solid rgba(227,160,111,.32);border-radius:12px;padding:11px 13px;margin-top:12px;line-height:1.5}
-  .connErr{font-size:12.5px;color:var(--bad);margin-top:10px}
-  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-  .stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}.stat .n{font-size:26px;font-weight:800}.stat .l{font-size:11.5px;color:var(--mut);margin-top:2px}
-  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
-  th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-size:11px;text-transform:uppercase}
-  .pill{font-size:10.5px;padding:2px 8px;border-radius:999px;font-weight:700;background:rgba(217,130,130,.16);color:var(--bad)}
-  .foot{text-align:center;color:var(--mut);font-size:11.5px;margin-top:22px;line-height:1.6}
+  .composer textarea{min-height:46px;max-height:120px}
+  .iconbtn{width:46px;height:46px;flex:0 0 46px;border-radius:12px;border:0;background:linear-gradient(135deg,#2f7f8f,#54a79f);color:#fff;font-size:18px;cursor:pointer}
+  .feedback{white-space:pre-wrap;font-size:14px;line-height:1.6;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:8px}
+  .hide{display:none}
+  .banner{display:flex;gap:10px;background:rgba(217,130,130,.1);border:1px solid rgba(217,130,130,.35);border-radius:12px;padding:11px 13px;font-size:12.5px;color:#7a3b3b;margin-bottom:12px}
+  .foot{text-align:center;color:var(--mut);font-size:11.5px;margin-top:20px;line-height:1.6}
+  .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .tagrow span{font-size:11px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mut)}
+  .connErr{font-size:12.5px;color:var(--bad);margin-top:8px}
 </style>
 </head>
-<body dir="ltr">
+<body>
 <header>
-  <div class="brand"><div class="logo">🌱</div><div><div data-i="brand">Momentum</div><div class="tag" data-i="tagline">AI Motivation Coach</div></div></div>
-  <div class="spacer"></div>
-  <div class="langtog"><button id="enBtn" class="on" onclick="setLang('en')">EN</button><button id="arBtn" onclick="setLang('ar')">ع</button></div>
+  <div class="logo">🩺</div>
+  <div><div class="brand">MotivaAI</div><div class="tag">Virtual Patient Simulation · BSE101</div></div>
 </header>
 <div class="wrap">
-  <div class="tabs">
-    <button id="tabCoach" class="on" onclick="go('coach')" data-i="tabCoach">Coach</button>
-    <button id="tabDash" onclick="go('dash')" data-i="tabDash">Coordinator</button>
+  <div id="connBanner"></div>
+
+  <!-- STEP 1: choose case -->
+  <div class="card" id="setupCard">
+    <div class="step">Step 1 · Choose a patient</div>
+    <h2>Select a case and read the context</h2>
+    <p class="sub">You are the healthcare professional. Choose a fictional patient, then interview them to discover what is getting in the way. Hidden details are revealed only as you ask the right questions.</p>
+    <label for="caseSel">Patient case</label>
+    <select id="caseSel" onchange="onCase()"><option value="">— Select a case —</option></select>
+    <div id="profile" class="profile hide"></div>
+    <button class="btn block" id="startBtn" style="margin-top:14px" onclick="startConsult()" disabled>Start consultation →</button>
   </div>
 
-  <!-- COACH -->
-  <section id="coach" class="view on">
-    <!-- Welcome -->
-    <div id="welcome" class="card">
-      <div id="connBanner"></div>
-      <h2 data-i="wTitle">This is your space 🌱</h2>
-      <p class="sub" data-i="wSub">A few quiet minutes with a coach who listens. There are no wrong answers, and you can stay anonymous. Let's take it one small step at a time.</p>
-      <label data-i="wName">Your name (optional)</label>
-      <div class="row" style="margin-bottom:12px">
-        <input type="text" id="student" placeholder="Name or nickname">
-        <button class="btn ghost sm" style="flex:0 0 auto" id="anonBtn" onclick="toggleAnon()" data-i="wAnon">Anonymous</button>
-      </div>
-      <div class="row">
-        <div><label data-i="wProg">Program</label><input type="text" id="program" placeholder="e.g. MBBS"></div>
-        <div style="flex:0 0 42%"><label data-i="wYear">Year</label>
-          <select id="year"><option value="">—</option><option>Foundation</option><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Year 5</option><option>Year 6</option><option>Intern</option></select></div>
-      </div>
-      <button class="btn" style="margin-top:16px" onclick="beginSession()" data-i="wBegin">Begin →</button>
-      <div class="note" data-i="wNote">Momentum is a motivation coach, not a therapist. If things feel heavy, it will gently point you to the Student Wellbeing Center and the Calm Room app.</div>
+  <!-- STEP 2+: consultation -->
+  <div class="card hide" id="consultCard">
+    <div class="step">Step 2 · Interview &amp; intervene</div>
+    <h2 id="patientName">Consultation</h2>
+    <p class="sub">Interview with open questions, then apply your chosen theory over several turns. The patient responds in character and may show uncertainty or resistance.</p>
+    <div id="chat"></div>
+    <div class="composer">
+      <textarea id="inp" rows="1" placeholder="Speak to your patient…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendTurn()}"></textarea>
+      <button class="iconbtn" onclick="sendTurn()">➤</button>
     </div>
 
-    <!-- Session -->
-    <div id="session" class="card" style="display:none">
-      <div class="journey" id="journey"></div>
-      <div class="phaseTitle" id="phaseTitle"></div>
-      <div id="sessionBanner"></div>
-      <div id="chat"></div>
-      <div class="composer" id="composer">
-        <button class="iconbtn" id="micBtn" title="Speak" onclick="toggleMic()">🎙️</button>
-        <textarea id="inp" rows="1" placeholder="Type here…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendTurn()}"></textarea>
-        <button class="iconbtn send" onclick="sendTurn()">➤</button>
-      </div>
-      <div class="panel" id="phasePanel" style="display:none"></div>
-      <div class="continueWrap" id="continueWrap"><button class="btn" id="continueBtn" onclick="goNext()" data-i="continue">Continue →</button></div>
-    </div>
-  </section>
+    <div class="step" style="margin-top:18px">Step 3 · Your theory</div>
+    <label for="theorySel">Motivational theory (your chosen lens)</label>
+    <select id="theorySel" onchange="onTheory()"><option value="">— Select a theory —</option></select>
+    <div class="hint" id="theoryHint"></div>
+    <button class="btn ghost" style="margin-top:8px;padding:7px 12px;font-size:12.5px" onclick="toggleHint()" id="hintBtn">Show theory hint</button>
+    <label style="margin-top:12px" for="justif">Justify your choice (use evidence from the dialogue)</label>
+    <textarea id="justif" rows="2" placeholder="I chose this theory because the patient said…"></textarea>
 
-  <!-- DASHBOARD -->
-  <section id="dash" class="view">
-    <div id="dashGate" class="card">
-      <h2 data-i="dsTitle">Coordinator dashboard</h2>
-      <p class="sub" data-i="dsSub">For the Student Wellbeing team. Enter the passcode to view anonymised coaching trends.</p>
-      <label data-i="dsPass">Passcode</label><input type="text" id="passcode" placeholder="••••••">
-      <button class="btn" style="margin-top:14px" onclick="loadDash()" data-i="dsOpen">Open dashboard</button>
-      <div id="dashErr" class="connErr"></div>
+    <div class="ctrls">
+      <button class="btn" onclick="reviewFeedback()" id="fbBtn">Review feedback</button>
+      <button class="btn ghost" onclick="retry()">Retry (same patient)</button>
+      <button class="btn ghost" onclick="compareTheory()">Compare another theory</button>
+      <button class="btn ghost" onclick="resetAll()">End &amp; new case</button>
     </div>
-    <div id="dashData" style="display:none"></div>
-  </section>
+  </div>
 
-  <div class="foot"><div data-i="footSci">A guided coaching session — Motivational Interviewing · GROW · Self-Determination Theory</div><div style="margin-top:6px">Momentum · GMU prototype</div></div>
+  <!-- Debrief -->
+  <div class="card hide" id="feedbackCard">
+    <div class="step">Step 4 · Formative feedback</div>
+    <h2>Debrief</h2>
+    <p class="sub">Scored out of 100 across four domains. Scores are illustrative and formative, not validated clinical measures or an official grade.</p>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <!-- Reflection -->
+  <div class="card hide" id="reflectCard">
+    <div class="step">Step 5 · Reflection</div>
+    <h2>Compare and reflect</h2>
+    <p class="sub">After trying a second theory on the same patient, write a short reflection comparing the two approaches and where they overlap.</p>
+    <textarea id="reflection" rows="4" placeholder="Comparing the two theories on this case…"></textarea>
+    <button class="btn block" style="margin-top:12px" onclick="submitReflection()" id="reflBtn">Submit reflection</button>
+    <div id="reflMsg" class="sub" style="margin-top:8px"></div>
+  </div>
+
+  <div class="foot">
+    <div>Fictional patients for training only. MotivaAI does not diagnose, change treatment, or provide real medical or psychological care.</div>
+    <div style="margin-top:4px">Simulated willingness or confidence is fictional, not a measured outcome. Faculty retain assessment authority.</div>
+  </div>
 </div>
 
 <script>
-/* ===================== i18n ===================== */
-var LANG='en';
-var T={
- en:{
-  brand:'Momentum', tagline:'AI Motivation Coach', tabCoach:'Coach', tabDash:'Coordinator',
-  wTitle:'This is your space 🌱', wSub:"A few quiet minutes with a coach who listens. There are no wrong answers, and you can stay anonymous. Let's take it one small step at a time.",
-  wName:'Your name (optional)', wAnon:'Anonymous', wProg:'Program', wYear:'Year', wBegin:'Begin →',
-  wNote:'Momentum is a motivation coach, not a therapist. If things feel heavy, it will gently point you to the Student Wellbeing Center and the Calm Room app.',
-  continue:'Continue →', finish:'Finish & save', inpPlace:'Type here…', speak:'🔊 Listen', thinking:'Momentum is thinking',
-  dsTitle:'Coordinator dashboard', dsSub:'For the Student Wellbeing team. Enter the passcode to view anonymised coaching trends.', dsPass:'Passcode', dsOpen:'Open dashboard',
-  footSci:'A guided coaching session — Motivational Interviewing · GROW · Self-Determination Theory',
-  phases:{followup:'Welcome back',listen:'Your story',scales:'Where you are',meaning:'Why it matters',goal:'Your goal',plan:'Your plan',commit:'Your commitment',summary:'Wrap-up'},
-  impQ:'How important is sorting this out to you?', confQ:'How confident are you that you could?', whyNot:'What makes it that high, and not lower?',
-  goalCap:'In one line, what would you like to be different by next week?', stepCap:'Your first small step (something you could do today)', ifThen:'If… (a moment or trigger)', ifThen2:'…then I will (your action)',
-  commitLead:"You've done real thinking here. Now make it yours:", commitCap:'I commit to…', likeQ:'How likely are you to do this?',
-  recapTitle:'Your plan', rFocus:'Focus', rGoal:'Goal', rStep:'First step', rCommit:'Commitment',
-  doneHi:"That's a real plan 🌱", doneBody:'Come back any time to tell me how it went — small steps, every day.', close:'Close',
-  calmBanner:'If things feel heavy right now, you don\'t have to carry it alone.', calmLink:'Open Calm Room',
-  total:'Sessions', avgImp:'Avg. importance', avgConf:'Avg. confidence', avgLike:'Avg. likelihood', flags:'Check-in flags', recent:'Recent sessions',
-  thStudent:'Student', thFocus:'Focus', thCommit:'Commitment', thLike:'Likely', empty:'No sessions logged yet.'
- },
- ar:{
-  brand:'Momentum', tagline:'مدرب التحفيز بالذكاء الاصطناعي', tabCoach:'المدرب', tabDash:'المنسّق',
-  wTitle:'هذه مساحتك 🌱', wSub:'بضع دقائق هادئة مع مدرب يُنصت. لا توجد إجابات خاطئة، ويمكنك البقاء مجهولًا. لنأخذها خطوة صغيرة في كل مرة.',
-  wName:'اسمك (اختياري)', wAnon:'مجهول', wProg:'البرنامج', wYear:'السنة', wBegin:'ابدأ ←',
-  wNote:'Momentum مدرب تحفيز وليس معالجًا نفسيًا. إذا شعرت بثِقَل، فسيوجّهك بلطف إلى مركز رعاية الطلبة وتطبيق Calm Room.',
-  continue:'متابعة ←', finish:'إنهاء وحفظ', inpPlace:'اكتب هنا…', speak:'🔊 استماع', thinking:'Momentum يفكّر',
-  dsTitle:'لوحة المنسّق', dsSub:'لفريق رعاية الطلبة. أدخل رمز المرور لعرض اتجاهات الجلسات دون أسماء.', dsPass:'رمز المرور', dsOpen:'فتح اللوحة',
-  footSci:'جلسة تدريب موجّهة — المقابلة التحفيزية · GROW · نظرية تقرير المصير',
-  phases:{followup:'أهلًا بعودتك',listen:'قصتك',scales:'أين أنت الآن',meaning:'لماذا يهمّ',goal:'هدفك',plan:'خطتك',commit:'التزامك',summary:'الخلاصة'},
-  impQ:'ما مدى أهمية حلّ هذا الأمر بالنسبة لك؟', confQ:'ما مدى ثقتك بأنك قادر؟', whyNot:'ما الذي يجعلها بهذا القدر، وليست أقل؟',
-  goalCap:'في سطر واحد، ما الذي تودّ أن يكون مختلفًا بحلول الأسبوع المقبل؟', stepCap:'خطوتك الأولى الصغيرة (شيء يمكنك فعله اليوم)', ifThen:'إذا… (لحظة أو محفّز)', ifThen2:'…فسوف (فعلك)',
-  commitLead:'لقد فكّرت بصدق هنا. اجعلها الآن التزامك:', commitCap:'ألتزم بأن…', likeQ:'ما مدى احتمالية قيامك بذلك؟',
-  recapTitle:'خطتك', rFocus:'التركيز', rGoal:'الهدف', rStep:'الخطوة الأولى', rCommit:'الالتزام',
-  doneHi:'هذه خطة حقيقية 🌱', doneBody:'عُد في أي وقت لتخبرني كيف سارت الأمور — خطوات صغيرة، كل يوم.', close:'إغلاق',
-  calmBanner:'إذا شعرت بثِقَل الآن، فلست مضطرًا لحمله وحدك.', calmLink:'افتح Calm Room',
-  total:'الجلسات', avgImp:'متوسط الأهمية', avgConf:'متوسط الثقة', avgLike:'متوسط الاحتمالية', flags:'إشارات المتابعة', recent:'الجلسات الأخيرة',
-  thStudent:'الطالب', thFocus:'التركيز', thCommit:'الالتزام', thLike:'الاحتمال', empty:'لا جلسات مسجّلة بعد.'
- }
-};
-function t(k){return (T[LANG][k]!==undefined)?T[LANG][k]:k;}
-function ph(k){return (T[LANG].phases&&T[LANG].phases[k])||k;}
-
-/* ===================== Backend API ===================== */
-var API_URL = "https://script.google.com/macros/s/AKfycbwNTLUH7uZBfDntaVLn7EYsIat1vqGEZ2pGb_nGxBwLUIF4rAA7ApkgpWC33L2xtR71/exec";   /* e.g. https://script.google.com/macros/s/AKfyc.../exec */
+/* ---------- Backend API ---------- */
+var API_URL = "PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE";  /* e.g. https://script.google.com/macros/s/AKfyc.../exec */
 function api(body){
   if(!API_URL || API_URL.indexOf('PASTE_YOUR')===0) return Promise.reject(new Error('API_URL is not set — paste your Apps Script /exec URL into Index.html.'));
   return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),redirect:'follow'})
@@ -202,207 +143,121 @@ function api(body){
       }});},
       function(netErr){throw new Error('Network/CORS error reaching the backend. ('+netErr.message+')');});
 }
-function setConn(msg){var el=document.getElementById('connBanner');if(!el)return;
-  el.innerHTML=msg?('<div class="banner" style="background:rgba(217,130,130,.12);border-color:rgba(217,130,130,.4)"><div>⚠️</div><div>'+msg+'</div></div>'):'';}
-var CONFIG={calmRoomUrl:'',wellbeingName:'Student Wellbeing Center'};
-api({action:'getConfig'}).then(function(c){if(c&&c.calmRoomUrl!==undefined)CONFIG=c;setConn('');}).catch(function(e){setConn((LANG==='ar'?'تعذّر الاتصال بالخادم: ':"Can't reach the backend: ")+e.message);});
+function setConn(m){document.getElementById('connBanner').innerHTML=m?('<div class="banner"><div>⚠️</div><div>'+m+'</div></div>'):'';}
 
-/* ===================== State ===================== */
-var SESSION={id:'',student:'',program:'',year:'',lang:'en',focus:'',importance:'',confidence:'',reason:'',goal:'',firstStep:'',ifThen:'',commitment:'',likelihood:''};
-var MESSAGES=[];      // whole-session history for the AI (hidden seeds start with "[")
-var journey=[], jIdx=0, phase='', turnsThisPhase=0, anon=false;
+/* ---------- State ---------- */
+var CFG={theories:[],cases:[]}, CASE=null, MESSAGES=[], theory1='', theory2='', comparing=false;
+var SID='S'+Date.now().toString(36);
 
-/* ===================== Lang + nav ===================== */
-function setLang(l){
-  LANG=l;SESSION.lang=l;document.body.dir=(l==='ar')?'rtl':'ltr';document.documentElement.lang=l;
-  document.getElementById('enBtn').classList.toggle('on',l==='en');document.getElementById('arBtn').classList.toggle('on',l==='ar');
-  document.querySelectorAll('[data-i]').forEach(function(el){el.textContent=t(el.getAttribute('data-i'));});
-  document.getElementById('inp').placeholder=t('inpPlace');
-  if(phase)renderJourney();
-}
-function go(v){['coach','dash'].forEach(function(x){document.getElementById(x).classList.toggle('on',x===v);
-  document.getElementById('tab'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('on',x===v);});}
-function toggleAnon(){anon=!anon;var i=document.getElementById('student');i.disabled=anon;if(anon)i.value='';i.placeholder=anon?'Anonymous':'Name or nickname';document.getElementById('anonBtn').classList.toggle('on',anon);}
+api({action:'getConfig'}).then(function(c){ if(!c||!c.ok){throw new Error((c&&c.error)||'config error');} CFG=c; fillSelectors(); setConn(''); })
+  .catch(function(e){ setConn("Can't reach the backend: "+e.message); });
 
-/* ===================== Session control ===================== */
-var AI_PHASES={followup:1,listen:1,meaning:1,goal:1,plan:1,summary:1};
-function beginSession(){
-  SESSION.id='M'+Date.now().toString(36);
-  SESSION.student=anon?'Anonymous':(document.getElementById('student').value.trim()||'Anonymous');
-  SESSION.program=document.getElementById('program').value.trim();
-  SESSION.year=document.getElementById('year').value; SESSION.lang=LANG; MESSAGES=[];
-  journey=['listen','scales','meaning','goal','plan','commit','summary'];
-  var last=null; try{last=JSON.parse(localStorage.getItem('momentum_last')||'null');}catch(e){}
-  if(last&&last.commitment) journey.unshift('followup');
-  jIdx=0;
-  document.getElementById('welcome').style.display='none';
-  document.getElementById('session').style.display='block';
-  enterPhase();
+function fillSelectors(){
+  var cs=document.getElementById('caseSel');
+  CFG.cases.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.name+', '+c.age+' — '+c.condition;cs.appendChild(o);});
+  var ts=document.getElementById('theorySel');
+  CFG.theories.forEach(function(t){var o=document.createElement('option');o.value=t.id;o.textContent=t.name;ts.appendChild(o);});
 }
-function ctxString(){
-  var p=[];
-  if(SESSION.focus)p.push('focus: '+SESSION.focus);
-  if(SESSION.importance!=='')p.push('importance '+SESSION.importance+'/10, confidence '+SESSION.confidence+'/10');
-  if(SESSION.reason)p.push('their reason: '+SESSION.reason);
-  if(SESSION.goal)p.push('goal: '+SESSION.goal);
-  if(SESSION.firstStep)p.push('first step: '+SESSION.firstStep);
-  if(SESSION.commitment)p.push('commitment: '+SESSION.commitment);
-  return p.join('; ');
+function caseById(id){for(var i=0;i<CFG.cases.length;i++)if(CFG.cases[i].id===id)return CFG.cases[i];return null;}
+function theoryById(id){for(var i=0;i<CFG.theories.length;i++)if(CFG.theories[i].id===id)return CFG.theories[i];return null;}
+
+/* ---------- Step 1 ---------- */
+function onCase(){
+  var id=document.getElementById('caseSel').value; CASE=caseById(id);
+  var box=document.getElementById('profile');
+  if(!CASE){box.classList.add('hide');document.getElementById('startBtn').disabled=true;return;}
+  box.classList.remove('hide');
+  box.innerHTML='<div class="nm">'+esc(CASE.name)+', '+CASE.age+'</div>'+
+    '<div class="tagrow"><span>'+esc(CASE.condition)+'</span></div>'+
+    '<div style="margin-top:8px">'+esc(CASE.context)+'</div>'+
+    '<div class="op">“'+esc(CASE.opening)+'”</div>';
+  document.getElementById('startBtn').disabled=false;
 }
-function renderJourney(){
-  var j=document.getElementById('journey');j.innerHTML='';
-  journey.forEach(function(p,i){var d=document.createElement('i');if(i<=jIdx)d.classList.add('on');j.appendChild(d);});
-  document.getElementById('phaseTitle').textContent=ph(phase);
-}
-function enterPhase(){
-  phase=journey[jIdx]; turnsThisPhase=0; renderJourney();
-  document.getElementById('continueWrap').classList.remove('on');
-  var panel=document.getElementById('phasePanel'), comp=document.getElementById('composer');
-  panel.style.display='none'; panel.innerHTML=''; comp.style.display='flex';
+
+/* ---------- Consultation ---------- */
+function startConsult(){
+  if(!CASE)return;
+  MESSAGES=[]; comparing=false;
+  document.getElementById('setupCard').classList.add('hide');
+  document.getElementById('consultCard').classList.remove('hide');
+  document.getElementById('patientName').textContent='Consultation — '+CASE.name+' ('+CASE.condition+')';
   document.getElementById('chat').innerHTML='';
-  // distress banner link if Calm Room known
-  document.getElementById('sessionBanner').innerHTML='';
-
-  if(phase==='scales'){ comp.style.display='none'; renderScales(); return; }
-  if(phase==='commit'){ comp.style.display='none'; renderCommit(); return; }
-  if(phase==='summary'){ comp.style.display='none'; openSummary(); return; }
-
-  // AI conversational phases (listen, meaning, goal, plan, followup)
-  var seed='[begin]';
-  if(phase==='followup'){var last=null;try{last=JSON.parse(localStorage.getItem('momentum_last')||'null');}catch(e){}
-    seed='[The student is returning. Their last commitment was: "'+((last&&last.commitment)||'')+'". Open the follow-up.]';}
-  if(phase==='goal'){ buildGoalPanel(); }
-  if(phase==='plan'){ buildPlanPanel(); }
-  requestCoach(seed);
+  // patient opens with their opening statement (public, from config)
+  addMsg('patient', CASE.opening);
+  MESSAGES.push({role:'assistant',content:CASE.opening});
+  document.getElementById('inp').focus();
 }
-function goNext(){ if(jIdx<journey.length-1){jIdx++;enterPhase();} }
-
-/* ---------- AI turn ---------- */
-function addMsg(role,text){var chat=document.getElementById('chat');var d=document.createElement('div');d.className='msg '+role;d.textContent=text;
-  if(role==='coach'){var s=document.createElement('span');s.className='spk';s.textContent=t('speak');s.onclick=function(){speak(text);};d.appendChild(document.createElement('br'));d.appendChild(s);}
-  chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});}
+function addMsg(role,text){
+  var chat=document.getElementById('chat');var d=document.createElement('div');d.className='msg '+role;
+  if(role==='patient'){d.innerHTML='<span class="who">'+esc(CASE?CASE.name:'Patient')+'</span>'+esc(text);}else{d.textContent=text;}
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+}
 function typing(on){var chat=document.getElementById('chat'),ex=document.getElementById('typing');
-  if(on&&!ex){var d=document.createElement('div');d.id='typing';d.className='typing';d.innerHTML=t('thinking')+' <span class="dot"></span><span class="dot"></span><span class="dot"></span>';chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});}
-  else if(!on&&ex){ex.remove();}}
-function requestCoach(hiddenSeed){
-  if(hiddenSeed)MESSAGES.push({role:'user',content:hiddenSeed});
-  typing(true);
-  api({action:'coach',payload:{phase:phase,messages:MESSAGES,lang:LANG,context:ctxString(),sessionId:SESSION.id,student:SESSION.student}})
-    .then(function(r){typing(false);
-      if(r&&r.reply){addMsg('coach',r.reply);MESSAGES.push({role:'assistant',content:r.reply});
-        if(r.advance||turnsThisPhase>=3)showContinue();}
-      else{throw new Error((r&&r.error)?r.error:'server returned no reply');}})
-    .catch(function(err){typing(false);addMsg('coach',(LANG==='ar'?'تعذّر الاتصال: ':"Couldn't connect: ")+((err&&err.message)?err.message:'unknown'));});
-}
-function sendTurn(){var inp=document.getElementById('inp'),txt=inp.value.trim();if(!txt)return;inp.value='';addMsg('user',txt);
-  MESSAGES.push({role:'user',content:txt});turnsThisPhase++;
-  // capture light fields from the conversation
-  if(phase==='listen'&&!SESSION.focus)SESSION.focus=txt.slice(0,160);
-  typing(true);
-  api({action:'coach',payload:{phase:phase,messages:MESSAGES,lang:LANG,context:ctxString(),sessionId:SESSION.id,student:SESSION.student}})
-    .then(function(r){typing(false);
-      if(r&&r.reply){addMsg('coach',r.reply);MESSAGES.push({role:'assistant',content:r.reply});
-        if(r.advance||turnsThisPhase>=3)showContinue();}
-      else{throw new Error((r&&r.error)?r.error:'server returned no reply');}})
-    .catch(function(err){typing(false);addMsg('coach',(LANG==='ar'?'تعذّر الاتصال: ':"Couldn't connect: ")+((err&&err.message)?err.message:'unknown'));});
-}
-function showContinue(){ var w=document.getElementById('continueWrap'); w.classList.add('on');
-  document.getElementById('continueBtn').textContent = (jIdx>=journey.length-1)?t('finish'):t('continue'); }
-
-/* ---------- Phase panels ---------- */
-function renderScales(){
-  var p=document.getElementById('phasePanel');p.style.display='block';
-  p.innerHTML='<label>'+t('impQ')+'</label><div class="meter"><input type="range" id="impR" min="0" max="10" value="5" oninput="document.getElementById(\'impV\').textContent=this.value"><div class="val" id="impV">5</div></div>'+
-    '<label style="margin-top:14px">'+t('confQ')+'</label><div class="meter"><input type="range" id="confR" min="0" max="10" value="5" oninput="document.getElementById(\'confV\').textContent=this.value"><div class="val" id="confV">5</div></div>'+
-    '<label style="margin-top:14px">'+t('whyNot')+'</label><textarea id="reasonT" rows="2"></textarea>';
-  var w=document.getElementById('continueWrap');w.classList.add('on');document.getElementById('continueBtn').textContent=t('continue');
-  document.getElementById('continueBtn').onclick=function(){
-    SESSION.importance=document.getElementById('impR').value;SESSION.confidence=document.getElementById('confR').value;
-    SESSION.reason=document.getElementById('reasonT').value.trim();
-    MESSAGES.push({role:'user',content:'[My importance is '+SESSION.importance+'/10 and confidence '+SESSION.confidence+'/10. '+(SESSION.reason?('What makes it that high: '+SESSION.reason):'')+']'});
-    document.getElementById('continueBtn').onclick=goNext; goNext();
-  };
-}
-function buildGoalPanel(){ var p=document.getElementById('phasePanel');p.style.display='block';
-  p.innerHTML='<label>'+t('goalCap')+'</label><textarea id="goalT" rows="2" oninput="SESSION.goal=this.value"></textarea>'; }
-function buildPlanPanel(){ var p=document.getElementById('phasePanel');p.style.display='block';
-  p.innerHTML='<label>'+t('stepCap')+'</label><textarea id="stepT" rows="2" oninput="SESSION.firstStep=this.value"></textarea>'+
-    '<div class="row" style="margin-top:10px"><div><label>'+t('ifThen')+'</label><input type="text" id="ifT" oninput="updIfThen()"></div><div><label>'+t('ifThen2')+'</label><input type="text" id="thenT" oninput="updIfThen()"></div></div>'; }
-function updIfThen(){var a=document.getElementById('ifT'),b=document.getElementById('thenT');if(a&&b)SESSION.ifThen=(a.value&&b.value)?('If '+a.value+', then I will '+b.value):'';}
-function renderCommit(){
-  var p=document.getElementById('phasePanel');p.style.display='block';
-  var low=(CONFIG.calmRoomUrl)?'':'';
-  p.innerHTML='<p class="sub" style="margin:0 0 10px">'+t('commitLead')+'</p>'+
-    '<label>'+t('commitCap')+'</label><textarea id="commitT" rows="2" oninput="SESSION.commitment=this.value"></textarea>'+
-    '<label style="margin-top:14px">'+t('likeQ')+'</label><div class="meter"><input type="range" id="likeR" min="0" max="10" value="7" oninput="document.getElementById(\'likeV\').textContent=this.value"><div class="val" id="likeV">7</div></div>';
-  var w=document.getElementById('continueWrap');w.classList.add('on');document.getElementById('continueBtn').textContent=t('continue');
-  document.getElementById('continueBtn').onclick=function(){
-    SESSION.commitment=document.getElementById('commitT').value.trim();SESSION.likelihood=document.getElementById('likeR').value;
-    document.getElementById('continueBtn').onclick=goNext; goNext();
-  };
-}
-function openSummary(){
-  renderJourney();
-  document.getElementById('chat').innerHTML='';
-  // deterministic recap card (always shown)
-  var recap='<div class="recap"><div style="font-weight:800;margin-bottom:6px">'+t('recapTitle')+'</div>'+
-    (SESSION.focus?('<div><b>'+t('rFocus')+':</b> '+esc(SESSION.focus)+'</div>'):'')+
-    (SESSION.goal?('<div><b>'+t('rGoal')+':</b> '+esc(SESSION.goal)+'</div>'):'')+
-    (SESSION.firstStep?('<div><b>'+t('rStep')+':</b> '+esc(SESSION.firstStep)+'</div>'):'')+
-    (SESSION.ifThen?('<div>'+esc(SESSION.ifThen)+'</div>'):'')+
-    (SESSION.commitment?('<div><b>'+t('rCommit')+':</b> '+esc(SESSION.commitment)+'</div>'):'')+'</div>';
-  document.getElementById('phasePanel').style.display='block';
-  document.getElementById('phasePanel').innerHTML=recap;
-  // warm AI summary
-  requestCoach('[Close the session now with a warm summary and encouragement.]');
-  var w=document.getElementById('continueWrap');w.classList.add('on');
-  var b=document.getElementById('continueBtn');b.textContent=t('finish');b.onclick=finishSession;
-}
-function finishSession(){
-  var likelihood=Number(SESSION.likelihood);
-  var followUp=new Date(Date.now()+2*864e5);var fu=followUp.toISOString().slice(0,10);
-  try{localStorage.setItem('momentum_last',JSON.stringify({commitment:SESSION.commitment,on:fu}));}catch(e){}
-  api({action:'save',payload:{sessionId:SESSION.id,student:SESSION.student,program:SESSION.program,year:SESSION.year,lang:SESSION.lang,
-    focus:SESSION.focus,importance:SESSION.importance,confidence:SESSION.confidence,reason:SESSION.reason,goal:SESSION.goal,
-    firstStep:SESSION.firstStep,ifThen:SESSION.ifThen,commitment:SESSION.commitment,likelihood:SESSION.likelihood,followUpOn:fu}}).catch(function(){});
-  var calm=(isFinite(likelihood)&&likelihood<=2&&CONFIG.calmRoomUrl)?('<p class="sub" style="margin-top:10px">'+t('calmBanner')+' <a href="'+CONFIG.calmRoomUrl+'" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">'+t('calmLink')+' →</a></p>'):'';
-  document.getElementById('session').innerHTML='<div style="text-align:center;padding:20px 6px"><div style="font-size:46px">🌱</div>'+
-    '<h2 style="margin:10px 0 6px">'+t('doneHi')+'</h2><p class="sub" style="max-width:360px;margin:0 auto">'+t('doneBody')+'</p>'+calm+
-    '<button class="btn" style="margin-top:20px;max-width:240px;margin-left:auto;margin-right:auto" onclick="location.reload()">'+t('close')+'</button></div>';
+  if(on&&!ex){var d=document.createElement('div');d.id='typing';d.className='typing';d.innerHTML='<span class="dot"></span><span class="dot"></span><span class="dot"></span>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+  else if(!on&&ex)ex.remove();}
+function sendTurn(){
+  var inp=document.getElementById('inp'),txt=inp.value.trim();if(!txt||!CASE)return;inp.value='';
+  addMsg('student',txt);MESSAGES.push({role:'user',content:txt});typing(true);
+  api({action:'patient',payload:{caseId:CASE.id,messages:MESSAGES}})
+    .then(function(r){typing(false);if(r&&r.reply){addMsg('patient',r.reply);MESSAGES.push({role:'assistant',content:r.reply});}else{throw new Error((r&&r.error)||'no reply');}})
+    .catch(function(e){typing(false);addMsg('patient','(Connection problem: '+((e&&e.message)||'unknown')+')');});
 }
 
-/* ===================== Dashboard ===================== */
-function loadDash(){var pc=document.getElementById('passcode').value.trim();document.getElementById('dashErr').textContent='';
-  api({action:'dashboard',passcode:pc}).then(renderDash).catch(function(e){document.getElementById('dashErr').textContent='⚠︎ '+((e&&e.message)?e.message:'error');});}
-function renderDash(d){
-  if(!d.ok){document.getElementById('dashErr').textContent='⚠︎ '+(d.error||'Error');return;}
-  document.getElementById('dashGate').style.display='none';var box=document.getElementById('dashData');box.style.display='block';
-  var html='<div class="card"><h2>'+t('tabDash')+'</h2><div class="stats">'+
-    stat(d.total,t('total'))+stat(d.avgImp,t('avgImp'))+stat(d.avgConf,t('avgConf'))+stat(d.avgLike,t('avgLike'))+'</div>'+
-    '<div class="stat" style="margin-top:11px"><div class="n" style="color:var(--bad)">'+d.flags+'</div><div class="l">'+t('flags')+'</div></div></div>';
-  html+='<div class="card"><h3 style="margin:0 0 6px;font-size:14px">'+t('recent')+'</h3>';
-  if(!d.recent||!d.recent.length){html+='<p class="sub">'+t('empty')+'</p>';}
-  else{html+='<div style="overflow:auto"><table><tr><th>'+t('thStudent')+'</th><th>'+t('thFocus')+'</th><th>'+t('thCommit')+'</th><th>'+t('thLike')+'</th></tr>';
-    d.recent.forEach(function(r){html+='<tr><td>'+esc(r.student)+(r.flag?' <span class="pill">!</span>':'')+'</td><td>'+esc(r.focus||'-')+'</td><td>'+esc((r.commitment||'-')).slice(0,60)+'</td><td>'+(r.likelihood!==''?r.likelihood:'-')+'</td></tr>';});
-    html+='</table></div>';}
-  html+='</div>';box.innerHTML=html;
+/* ---------- Theory ---------- */
+function onTheory(){var t=theoryById(document.getElementById('theorySel').value);var h=document.getElementById('theoryHint');
+  if(t){h.textContent=t.hint;}else{h.textContent='';h.classList.remove('on');document.getElementById('hintBtn').textContent='Show theory hint';}}
+function toggleHint(){var h=document.getElementById('theoryHint');if(!h.textContent)return;h.classList.toggle('on');
+  document.getElementById('hintBtn').textContent=h.classList.contains('on')?'Hide theory hint':'Show theory hint';}
+
+/* ---------- Feedback ---------- */
+function reviewFeedback(){
+  var th=document.getElementById('theorySel').value, just=document.getElementById('justif').value.trim();
+  if(!CASE){return;}
+  if(!th){alert('Select the motivational theory you used.');return;}
+  if(MESSAGES.filter(function(m){return m.role==='user';}).length===0){alert('Interview the patient first.');return;}
+  if(!comparing)theory1=th; else theory2=th;
+  var btn=document.getElementById('fbBtn');btn.disabled=true;btn.textContent='Evaluating…';
+  document.getElementById('feedbackCard').classList.remove('hide');
+  document.getElementById('feedback').textContent='';
+  api({action:'evaluate',payload:{caseId:CASE.id,theory:th,justification:just,messages:MESSAGES}})
+    .then(function(r){btn.disabled=false;btn.textContent='Review feedback';
+      if(r&&r.feedback){document.getElementById('feedback').textContent=r.feedback;document.getElementById('feedbackCard').scrollIntoView({behavior:'smooth'});
+        if(comparing)document.getElementById('reflectCard').classList.remove('hide');}
+      else{throw new Error((r&&r.error)||'no feedback');}})
+    .catch(function(e){btn.disabled=false;btn.textContent='Review feedback';document.getElementById('feedback').textContent='⚠︎ '+((e&&e.message)||'error');});
 }
-function stat(n,l){return '<div class="stat"><div class="n">'+n+'</div><div class="l">'+l+'</div></div>';}
+function retry(){
+  if(!CASE)return;
+  MESSAGES=[];document.getElementById('chat').innerHTML='';
+  addMsg('patient',CASE.opening);MESSAGES.push({role:'assistant',content:CASE.opening});
+  document.getElementById('feedbackCard').classList.add('hide');
+  document.getElementById('inp').focus();
+}
+function compareTheory(){
+  if(!CASE)return;
+  comparing=true;
+  if(!theory1)theory1=document.getElementById('theorySel').value;
+  MESSAGES=[];document.getElementById('chat').innerHTML='';
+  addMsg('patient',CASE.opening);MESSAGES.push({role:'assistant',content:CASE.opening});
+  document.getElementById('feedbackCard').classList.add('hide');
+  document.getElementById('theorySel').value='';onTheory();
+  document.getElementById('justif').value='';
+  document.getElementById('consultCard').scrollIntoView({behavior:'smooth'});
+  alert('The patient has been reset to the start. Choose a DIFFERENT theory and run the consultation again, then review feedback and write your reflection.');
+}
+function resetAll(){location.reload();}
+
+/* ---------- Reflection ---------- */
+function submitReflection(){
+  var txt=document.getElementById('reflection').value.trim();if(!txt){alert('Write your reflection first.');return;}
+  var total='';var m=/(\d{1,3})\s*\/\s*100/.exec(document.getElementById('feedback').textContent||'');if(m)total=m[1];
+  var btn=document.getElementById('reflBtn');btn.disabled=true;btn.textContent='Submitting…';
+  api({action:'save',payload:{sessionId:SID,student:'Guest',caseId:CASE?CASE.id:'',theory1:theory1,theory2:theory2,reflection:txt,scoreTotal:total}})
+    .then(function(r){btn.disabled=false;btn.textContent='Submit reflection';document.getElementById('reflMsg').textContent=(r&&r.saved)?'Submitted — thank you.':'Recorded locally (no server store configured).';})
+    .catch(function(e){btn.disabled=false;btn.textContent='Submit reflection';document.getElementById('reflMsg').textContent='⚠︎ '+((e&&e.message)||'error');});
+}
+
 function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
-
-/* ===================== Voice ===================== */
-var voices=[];function loadVoices(){voices=window.speechSynthesis?speechSynthesis.getVoices():[];}
-if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
-function speak(text){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=(LANG==='ar')?'ar-SA':'en-US';u.rate=.98;u.pitch=1.02;var v=voices.filter(function(x){return x.lang&&x.lang.indexOf(LANG==='ar'?'ar':'en')===0;})[0];if(v)u.voice=v;speechSynthesis.speak(u);}
-var rec=null,recOn=false;
-function toggleMic(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,btn=document.getElementById('micBtn');
-  if(!SR){alert(LANG==='ar'?'الإدخال الصوتي غير مدعوم.':'Voice input is not supported in this browser.');return;}
-  if(recOn){rec.stop();return;}rec=new SR();rec.lang=(LANG==='ar')?'ar-SA':'en-US';rec.interimResults=false;
-  rec.onstart=function(){recOn=true;btn.classList.add('rec');};rec.onend=function(){recOn=false;btn.classList.remove('rec');};
-  rec.onerror=function(){recOn=false;btn.classList.remove('rec');};rec.onresult=function(e){document.getElementById('inp').value=e.results[0][0].transcript;};rec.start();}
-
-/* ===================== Init ===================== */
-setLang('en');
 </script>
 </body>
 </html>
